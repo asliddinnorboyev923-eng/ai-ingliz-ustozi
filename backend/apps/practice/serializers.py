@@ -16,9 +16,23 @@ class SpeakingAttemptSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = SpeakingAttempt
-        fields = ["id", "task", "status", "transcript", "scores", "overall", "errors", "persona", "feedback_text",
-                  "feedback_audio_url", "duration_seconds", "teacher_score", "teacher_comment", "created_at",
-                  "error_message"]
+        fields = [
+            "id",
+            "task",
+            "status",
+            "transcript",
+            "scores",
+            "overall",
+            "errors",
+            "persona",
+            "feedback_text",
+            "feedback_audio_url",
+            "duration_seconds",
+            "teacher_score",
+            "teacher_comment",
+            "created_at",
+            "error_message",
+        ]
 
     def get_feedback_audio_url(self, obj):
         if not obj.feedback_audio:
@@ -31,5 +45,19 @@ class SpeakingAttemptSerializer(serializers.ModelSerializer):
 class WritingSubmissionSerializer(serializers.ModelSerializer):
     class Meta:
         model = WritingSubmission
-        fields = ["id", "task", "text", "status", "errors", "scores", "overall", "persona", "feedback_text",
-                  "corrected_text", "teacher_score", "teacher_comment", "created_at", "error_message"]
+        fields = [
+            "id",
+            "task",
+            "text",
+            "status",
+            "errors",
+            "scores",
+            "overall",
+            "persona",
+            "feedback_text",
+            "corrected_text",
+            "teacher_score",
+            "teacher_comment",
+            "created_at",
+            "error_message",
+        ]

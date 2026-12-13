@@ -1,0 +1,100 @@
+slug: a-05
+module: a-m2
+order: 1
+title: "Ranglar va narsalar"
+title_en: "Colors and things"
+topics: [colors-objects, articles, this-that]
+vocabulary:
+  - {en: red, uz: qizil}
+  - {en: blue, uz: ko'k}
+  - {en: green, uz: yashil}
+  - {en: pen, uz: ruchka}
+  - {en: bag, uz: sumka}
+  - {en: apple, uz: olma}
+  - {en: umbrella, uz: soyabon}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun ranglar va sinfdagi narsalarni o'rganamiz."
+    text_en: "Colors and things!"
+  - kind: board
+    duration: 30
+    title: "Colors"
+    text_uz: "red — qizil, blue — ko'k, green — yashil, yellow — sariq, white — oq, black — qora."
+    text_en: "red blue green yellow white black"
+    lines: ["red", "blue", "green", "yellow", "white", "black"]
+    topics: [colors-objects]
+  - kind: board
+    duration: 40
+    title: "a / an"
+    text_uz: "Bitta narsa: a pen, a bag. Unli tovush (a, e, i, o, u) bilan boshlansa — an: an apple, an umbrella."
+    text_en: "a pen, a bag, an apple, an umbrella"
+    lines: ["a pen", "a bag", "an apple", "an umbrella"]
+    topics: [articles]
+  - kind: board
+    duration: 30
+    title: "This is ... / That is ..."
+    text_uz: "Yaqindagi narsa — this, uzoqdagi — that. This is a red pen. That is a blue bag."
+    text_en: "This is a red pen. That is a blue bag."
+    lines: ["This is a red pen.", "That is a blue bag."]
+    topics: [this-that, colors-objects]
+  - kind: outro
+    duration: 10
+    text_uz: "Barakalla! Atrofingizdagi narsalarni inglizcha ayting."
+    text_en: "What is this?"
+dialog_cards:
+  - {a: "What is this?", b: "It is a red pen."}
+  - {a: "What color is your bag?", b: "My bag is blue."}
+  - {a: "Is that an apple?", b: "Yes, it is a green apple."}
+quiz:
+  - kind: choice
+    prompt: "___ apple"
+    choices: ["an", "a", "-"]
+    answer: 0
+    topic: articles
+    explanation_uz: "apple unli tovush bilan boshlanadi — an apple."
+  - kind: choice
+    prompt: "___ pen"
+    choices: ["a", "an", "-"]
+    answer: 0
+    topic: articles
+    explanation_uz: "pen undosh bilan boshlanadi — a pen."
+  - kind: choice
+    prompt: "\"Yashil\" inglizchasi?"
+    choices: ["green", "yellow", "blue"]
+    answer: 0
+    topic: colors-objects
+    explanation_uz: "green — yashil, yellow — sariq, blue — ko'k."
+  - kind: fill
+    prompt: "___ is a bag. (yaqinda)"
+    accepted: [this]
+    topic: this-that
+    explanation_uz: "Yaqindagi narsa — this."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: red, right: qizil}
+      - {left: white, right: oq}
+      - {left: black, right: qora}
+    topic: colors-objects
+    explanation_uz: "red qizil, white oq, black qora."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: This is a red pen. That is an apple."
+    prompt_en: "This is a red pen. That is an apple."
+    expected: ["This is a red pen. That is an apple."]
+    topics: [articles, this-that]
+  - kind: picture
+    prompt_uz: "Rasmda nima bor? Rangini ham ayting."
+    prompt_en: "What is this?"
+    image_url: ""
+    expected: ["It is a blue bag.", "This is a blue bag.", "It's a blue bag."]
+    keywords: [blue, bag]
+    topics: [colors-objects, articles]
+writing:
+  - prompt_uz: "Sumkangizda nimalar bor? 3–5 gap yozing (This is a ... / I have a ...)."
+    prompt_en: "What is in your bag?"
+    min_sentences: 3
+    max_sentences: 5
+    topics: [articles, colors-objects]

@@ -1,0 +1,46 @@
+# Multilevel formatidagi namunaviy mock imtihon (qisqartirilgan). Format rasmiy namuna bilan solishtirilsin.
+slug: c-mock-01
+title: "Multilevel mock #1 (namuna)"
+group: C
+sections:
+  - order: 1
+    skill: listening
+    title: "Listening"
+    instructions_uz: "Audioni tinglang va savollarga javob bering. Audio ikki marta eshittiriladi."
+    time_limit_minutes: 15
+    audio_url: ""
+    transcript: "Hi, I'm calling about the summer English camp. It starts on the fifth of July and lasts two weeks. The price is two hundred dollars, including meals."
+    questions:
+      - {kind: choice, prompt: "When does the camp start?", choices: ["5 July", "15 July", "5 June"], answer: 0}
+      - {kind: choice, prompt: "How long is the camp?", choices: ["Two weeks", "One week", "One month"], answer: 0}
+      - {kind: fill, prompt: "The price is ___ dollars.", accepted: ["two hundred", "200"]}
+  - order: 2
+    skill: reading
+    title: "Reading"
+    instructions_uz: "Matnni o'qing va savollarga javob bering."
+    time_limit_minutes: 20
+    passage: |
+      Many schools in Uzbekistan now use digital tools in English lessons. Teachers say that short videos
+      help students remember new words, while online tests show which topics are difficult. However, some
+      parents worry that children spend too much time in front of screens. Experts recommend no more than
+      thirty minutes of screen learning per day for younger students.
+    questions:
+      - {kind: choice, prompt: "What helps students remember new words?", choices: ["Short videos", "Long books", "Parents"], answer: 0}
+      - {kind: choice, prompt: "What do some parents worry about?", choices: ["Screen time", "Test prices", "Teachers"], answer: 0}
+      - {kind: fill, prompt: "Experts recommend no more than ___ minutes per day.", accepted: ["thirty", "30"]}
+  - order: 3
+    skill: writing
+    title: "Writing"
+    instructions_uz: "Fikringizni 150–200 so'zda yozing."
+    time_limit_minutes: 40
+    rubric: c-multilevel-writing
+    prompts:
+      - "Some people think that students should learn foreign languages from primary school. Others believe it is better to start later. Discuss both views and give your opinion."
+  - order: 4
+    skill: speaking
+    title: "Speaking"
+    instructions_uz: "Savolga 1 daqiqa davomida javob bering."
+    time_limit_minutes: 5
+    rubric: c-multilevel-speaking
+    prompts:
+      - "Describe a teacher who influenced you. Who was this person and why were they important to you?"

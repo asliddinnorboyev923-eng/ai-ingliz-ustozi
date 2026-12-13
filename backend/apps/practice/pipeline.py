@@ -11,7 +11,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from ai import rules
-from ai.privacy import redact_pii
+from ai.privacy import redact_pii, redact_with_map, restore_pii
 from ai.prompts import load_prompt, persona_prompt
 from apps.accounts.models import Group
 from apps.ops import services
@@ -68,8 +68,15 @@ def persona_reply(*, persona: str, evaluation: dict, student=None, ref: str = ""
         "errors": (evaluation.get("errors") or [])[:3],
         "expected_text": evaluation.get("expected_text", ""),
     }
-    result = services.llm_json(task="persona_reply", system=system, user=json.dumps(payload, ensure_ascii=False),
-                               schema=PERSONA_SCHEMA, student=student, ref=ref, max_tokens=400)
+    result = services.llm_json(
+        task="persona_reply",
+        system=system,
+        user=json.dumps(payload, ensure_ascii=False),
+        schema=PERSONA_SCHEMA,
+        student=student,
+        ref=ref,
+        max_tokens=400,
+    )
     data = result.data
     if persona != "hazilkash":
         data["text"] = strip_emoji(data.get("text", ""))
@@ -96,8 +103,9 @@ def evaluate_speaking(attempt: SpeakingAttempt) -> SpeakingAttempt:
         audio = attempt.audio.read()
         attempt.audio.close()
         hint = list(task.keywords) or (task.expected_texts[:1] if task.expected_texts else [])
-        stt = services.transcribe(audio=audio, filename=attempt.audio.name.rsplit("/", 1)[-1], hint_words=hint,
-                                  student=student, ref=ref)
+        stt = services.transcribe(
+            audio=audio, filename=attempt.audio.name.rsplit("/", 1)[-1], hint_words=hint, student=student, ref=ref
+        )
         attempt.transcript = stt.text
         if stt.seconds and not attempt.duration_seconds:
             attempt.duration_seconds = stt.seconds
@@ -110,17 +118,20 @@ def evaluate_speaking(attempt: SpeakingAttempt) -> SpeakingAttempt:
         attempt.scores = evaluation["scores"]
         attempt.overall = evaluation["overall"]
         attempt.errors = evaluation["errors"]
-        attempt.topic_slugs = sorted(set(task.topic_slugs) | {e.get("topic") for e in evaluation["errors"] if e.get("topic")})
+        attempt.topic_slugs = sorted(
+            set(task.topic_slugs) | {e.get("topic") for e in evaluation["errors"] if e.get("topic")}
+        )
         reply = persona_reply(persona=attempt.persona, evaluation=evaluation, student=student, ref=ref)
         attempt.feedback_text = reply["text"]
         try:
-            entry = services.synthesize(text=reply["text"], voice=settings.TTS_VOICES.get(attempt.persona, "alloy"),
-                                        student=student, ref=ref)
+            entry = services.synthesize(
+                text=reply["text"], voice=settings.TTS_VOICES.get(attempt.persona, "alloy"), student=student, ref=ref
+            )
             attempt.feedback_audio.name = entry.audio.name
-        except Exception as exc:  # noqa: BLE001 — ovoz bo'lmasa ham matnli javob ko'rsatiladi
+        except Exception as exc:
             log.warning("TTS ishlamadi (%s): %s", ref, exc)
         attempt.status = AttemptStatus.DONE
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         log.exception("Speaking baholashda xato %s", ref)
         attempt.status = AttemptStatus.FAILED
         attempt.error_message = str(exc)[:1000]
@@ -139,11 +150,15 @@ def score_open(*, text: str, group: str, skill: str, student=None, ref: str = ""
     from apps.exams.models import Rubric
 
     rubric = rubric or Rubric.objects.filter(group=group, skill=skill).first()
-    criteria = rubric.criteria if rubric else [
-        {"key": "task", "name_uz": "Topshiriqni bajarish", "max": 10},
-        {"key": "grammar", "name_uz": "Grammatika", "max": 10},
-        {"key": "vocabulary", "name_uz": "Lug'at", "max": 10},
-    ]
+    criteria = (
+        rubric.criteria
+        if rubric
+        else [
+            {"key": "task", "name_uz": "Topshiriqni bajarish", "max": 10},
+            {"key": "grammar", "name_uz": "Grammatika", "max": 10},
+            {"key": "vocabulary", "name_uz": "Lug'at", "max": 10},
+        ]
+    )
     keys = [c["key"] for c in criteria]
     rubric_text = "\n".join(f"- {c['key']}: {c.get('name_uz', '')} — {c.get('description', '')}" for c in criteria)
     system = load_prompt("open_score").format(skill=skill, group=group, rubric=rubric_text)
@@ -159,12 +174,23 @@ def score_open(*, text: str, group: str, skill: str, student=None, ref: str = ""
     }
     names = [student.display_name] if student else []
     payload = {"text": redact_pii(text, names=names), "criteria": criteria}
-    result = services.llm_json(task="open_score", system=system, user=json.dumps(payload, ensure_ascii=False),
-                               schema=schema, student=student, ref=ref, strong=settings.USE_STRONG_MODEL_FOR_WRITING)
+    result = services.llm_json(
+        task="open_score",
+        system=system,
+        user=json.dumps(payload, ensure_ascii=False),
+        schema=schema,
+        student=student,
+        ref=ref,
+        strong=settings.USE_STRONG_MODEL_FOR_WRITING,
+    )
     scores = {k: max(0, min(10, int(result.data["scores"].get(k, 0)))) for k in keys}
     overall = round(sum(scores.values()) / len(scores), 1) if scores else 0.0
-    return {"scores": scores, "overall": overall, "errors": result.data.get("errors", [])[:5],
-            "summary_uz": result.data.get("summary_uz", "")}
+    return {
+        "scores": scores,
+        "overall": overall,
+        "errors": result.data.get("errors", [])[:5],
+        "summary_uz": result.data.get("summary_uz", ""),
+    }
 
 
 # --- Writing ---------------------------------------------------------------
@@ -199,8 +225,12 @@ def evaluate_writing(sub: WritingSubmission) -> WritingSubmission:
         topics = list(Topic.objects.filter(group=student.group).values_list("slug", flat=True))
         min_s, max_s = (task.min_sentences, task.max_sentences) if task else (1, 5)
         system = load_prompt("writing_check").format(
-            group=student.group, level=LEVELS[student.group], topics=", ".join(topics) or "other",
-            criteria=", ".join(WRITING_CRITERIA), min_sentences=min_s, max_sentences=max_s,
+            group=student.group,
+            level=LEVELS[student.group],
+            topics=", ".join(topics) or "other",
+            criteria=", ".join(WRITING_CRITERIA),
+            min_sentences=min_s,
+            max_sentences=max_s,
         )
         schema = {
             "type": "object",
@@ -212,26 +242,52 @@ def evaluate_writing(sub: WritingSubmission) -> WritingSubmission:
             "required": ["errors", "scores", "corrected_text"],
             "additionalProperties": False,
         }
-        safe_text = redact_pii(sub.text, names=[student.display_name])
-        payload = {"text": safe_text, "min_sentences": min_s, "max_sentences": max_s,
-                   "task": task.prompt_en if task else ""}
-        result = services.llm_json(task="writing_check", system=system, user=json.dumps(payload, ensure_ascii=False),
-                                   schema=schema, student=student, ref=ref,
-                                   strong=settings.USE_STRONG_MODEL_FOR_WRITING)
+        safe_text, pii_map = redact_with_map(sub.text, names=[student.display_name])
+        payload = {
+            "text": safe_text,
+            "min_sentences": min_s,
+            "max_sentences": max_s,
+            "task": task.prompt_en if task else "",
+        }
+        result = services.llm_json(
+            task="writing_check",
+            system=system,
+            user=json.dumps(payload, ensure_ascii=False),
+            schema=schema,
+            student=student,
+            ref=ref,
+            strong=settings.USE_STRONG_MODEL_FOR_WRITING,
+        )
         data = result.data
-        errors = locate_errors(sub.text, data.get("errors", []))
+        restored = [
+            {
+                **e,
+                "original": restore_pii(e.get("original", ""), pii_map),
+                "correction": restore_pii(e.get("correction", ""), pii_map),
+            }
+            for e in data.get("errors", [])
+        ]
+        errors = locate_errors(sub.text, restored)
         scores = {k: max(0, min(10, int(data["scores"].get(k, 0)))) for k in WRITING_CRITERIA}
         sub.errors = errors
         sub.scores = scores
         sub.overall = round(sum(scores.values()) / len(scores), 1)
-        sub.corrected_text = data.get("corrected_text", "") or rules.apply_corrections(sub.text, errors)
-        sub.topic_slugs = sorted({e.get("topic") for e in errors if e.get("topic") and e.get("topic") != "other"}
-                                 | set(task.topic_slugs if task else []))
-        reply = persona_reply(persona=sub.persona, evaluation={"overall": sub.overall, "scores": scores, "errors": errors},
-                              student=student, ref=ref)
+        sub.corrected_text = restore_pii(data.get("corrected_text", ""), pii_map) or rules.apply_corrections(
+            sub.text, errors
+        )
+        sub.topic_slugs = sorted(
+            {e.get("topic") for e in errors if e.get("topic") and e.get("topic") != "other"}
+            | set(task.topic_slugs if task else [])
+        )
+        reply = persona_reply(
+            persona=sub.persona,
+            evaluation={"overall": sub.overall, "scores": scores, "errors": errors},
+            student=student,
+            ref=ref,
+        )
         sub.feedback_text = reply["text"]
         sub.status = AttemptStatus.DONE
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         log.exception("Writing tekshiruvida xato %s", ref)
         sub.status = AttemptStatus.FAILED
         sub.error_message = str(exc)[:1000]

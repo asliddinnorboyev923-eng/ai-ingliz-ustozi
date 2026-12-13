@@ -1,0 +1,51 @@
+# DIQQAT: QORALAMA. Multilevel mezonlari rasmiy manba (gov.uz / Bilim va malakalarni baholash agentligi)
+# bilan solishtirib tasdiqlanishi kerak. A guruh — 3 ta oddiy mezon.
+- slug: a-speaking
+  group: A
+  skill: speaking
+  title: "A guruh: gapirish (oddiy)"
+  source_note: "Ichki mezon, 4–6-sinf uchun soddalashtirilgan."
+  criteria:
+    - {key: task, name_uz: "Topshiriqni bajarish", description: "Savolga javob berdi, mavzudan chiqmadi", max: 10}
+    - {key: grammar, name_uz: "Grammatika", description: "O'tilgan mavzular (to be, have got, present simple)", max: 10}
+    - {key: vocabulary, name_uz: "Lug'at", description: "Darsdagi so'zlardan foydalandi", max: 10}
+- slug: b-speaking
+  group: B
+  skill: speaking
+  title: "B guruh: gapirish"
+  source_note: "Ichki mezon."
+  criteria:
+    - {key: task, name_uz: "Topshiriqni bajarish", description: "To'liq va mavzuga mos javob", max: 10}
+    - {key: grammar, name_uz: "Grammatika", description: "Zamonlar va gap tuzilishi", max: 10}
+    - {key: vocabulary, name_uz: "Lug'at", description: "So'z boyligi va aniqlik", max: 10}
+    - {key: coherence, name_uz: "Izchillik", description: "Bog'lovchilar, mantiqiy tartib", max: 10}
+- slug: b-writing
+  group: B
+  skill: writing
+  title: "B guruh: yozish"
+  source_note: "Ichki mezon."
+  criteria:
+    - {key: task, name_uz: "Topshiriqni bajarish", description: "Talab qilingan hajm va mazmun", max: 10}
+    - {key: grammar, name_uz: "Grammatika", description: "Zamonlar, gap tuzilishi", max: 10}
+    - {key: vocabulary, name_uz: "Lug'at", description: "So'z tanlash", max: 10}
+    - {key: coherence, name_uz: "Izchillik", description: "Abzats, bog'lovchilar", max: 10}
+- slug: c-multilevel-writing
+  group: C
+  skill: writing
+  title: "Multilevel: yozish (qoralama)"
+  source_note: "QORALAMA — rasmiy Multilevel mezonlari bilan tasdiqlansin."
+  criteria:
+    - {key: task, name_uz: "Topshiriqqa javob", description: "Barcha qismlarga javob, fikr aniq", max: 10}
+    - {key: coherence, name_uz: "Izchillik va bog'liqlik", description: "Tuzilma, abzatslar, bog'lovchilar", max: 10}
+    - {key: vocabulary, name_uz: "Lug'at boyligi", description: "Xilma-xillik va aniqlik", max: 10}
+    - {key: grammar, name_uz: "Grammatik xilma-xillik va aniqlik", description: "Murakkab gaplar, xatolar soni", max: 10}
+- slug: c-multilevel-speaking
+  group: C
+  skill: speaking
+  title: "Multilevel: gapirish (qoralama)"
+  source_note: "QORALAMA — rasmiy Multilevel mezonlari bilan tasdiqlansin."
+  criteria:
+    - {key: fluency, name_uz: "Ravonlik va izchillik", description: "To'xtalishlar, mantiqiy bog'lanish", max: 10}
+    - {key: vocabulary, name_uz: "Lug'at boyligi", description: "Mavzuga mos so'zlar", max: 10}
+    - {key: grammar, name_uz: "Grammatik xilma-xillik va aniqlik", description: "Zamonlar, murakkab gaplar", max: 10}
+    - {key: task, name_uz: "Topshiriqqa javob", description: "Savolga to'liq javob, dalillar", max: 10}

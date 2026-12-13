@@ -18,12 +18,12 @@ class LLMProvider(Protocol):
 class STTProvider(Protocol):
     name: str
 
-    def transcribe(self, *, audio: bytes, filename: str, language: str = "en", hint_words: list[str] | None = None) -> STTResult:
-        ...
+    def transcribe(
+        self, *, audio: bytes, filename: str, language: str = "en", hint_words: list[str] | None = None
+    ) -> STTResult: ...
 
 
 class TTSProvider(Protocol):
     name: str
 
-    def synthesize(self, *, text: str, voice: str) -> TTSResult:
-        ...
+    def synthesize(self, *, text: str, voice: str) -> TTSResult: ...

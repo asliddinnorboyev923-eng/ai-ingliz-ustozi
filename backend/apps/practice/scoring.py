@@ -8,14 +8,40 @@ import re
 from difflib import SequenceMatcher
 
 CONTRACTIONS = {
-    "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are",
-    "they're": "they are", "isn't": "is not", "aren't": "are not", "don't": "do not", "doesn't": "does not",
-    "can't": "can not", "cannot": "can not", "i've": "i have", "haven't": "have not", "hasn't": "has not",
-    "what's": "what is", "that's": "that is", "there's": "there is", "let's": "let us",
+    "i'm": "i am",
+    "you're": "you are",
+    "he's": "he is",
+    "she's": "she is",
+    "it's": "it is",
+    "we're": "we are",
+    "they're": "they are",
+    "isn't": "is not",
+    "aren't": "are not",
+    "don't": "do not",
+    "doesn't": "does not",
+    "can't": "can not",
+    "cannot": "can not",
+    "i've": "i have",
+    "haven't": "have not",
+    "hasn't": "has not",
+    "what's": "what is",
+    "that's": "that is",
+    "there's": "there is",
+    "let's": "let us",
 }
 NUMBERS = {
-    "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
-    "9": "nine", "10": "ten", "11": "eleven", "12": "twelve",
+    "1": "one",
+    "2": "two",
+    "3": "three",
+    "4": "four",
+    "5": "five",
+    "6": "six",
+    "7": "seven",
+    "8": "eight",
+    "9": "nine",
+    "10": "ten",
+    "11": "eleven",
+    "12": "twelve",
 }
 
 
@@ -80,14 +106,22 @@ def score_expected(transcript: str, expected_texts: list[str], duration_seconds:
 
     errors = []
     for w in best["wrong"]:
-        errors.append({
-            "original": w["said"], "correction": w["expected"], "type": "grammar",
-            "explanation_uz": f"\"{w['said']}\" emas, \"{w['expected']}\" deyiladi.",
-        })
+        errors.append(
+            {
+                "original": w["said"],
+                "correction": w["expected"],
+                "type": "grammar",
+                "explanation_uz": f'"{w["said"]}" emas, "{w["expected"]}" deyiladi.',
+            }
+        )
     if best["missing"]:
         miss = " ".join(best["missing"])
-        errors.append({
-            "original": "—", "correction": miss, "type": "completeness",
-            "explanation_uz": f"Gapda \"{miss}\" so'zi tushib qoldi.",
-        })
+        errors.append(
+            {
+                "original": "—",
+                "correction": miss,
+                "type": "completeness",
+                "explanation_uz": f'Gapda "{miss}" so\'zi tushib qoldi.',
+            }
+        )
     return {"scores": scores, "overall": overall, "errors": errors, "expected_text": best_expected, "diff": best}

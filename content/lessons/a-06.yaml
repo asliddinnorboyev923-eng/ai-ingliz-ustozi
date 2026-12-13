@@ -1,0 +1,98 @@
+slug: a-06
+module: a-m2
+order: 2
+title: "Menda bor: have got"
+title_en: "I have got ..."
+topics: [have-got, plurals]
+vocabulary:
+  - {en: cat, uz: mushuk}
+  - {en: dog, uz: it}
+  - {en: book, uz: kitob}
+  - {en: bike, uz: velosiped}
+  - {en: phone, uz: telefon}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun nimamiz borligini aytamiz: I have got ..."
+    text_en: "I have got a cat!"
+  - kind: board
+    duration: 35
+    title: "I have got / You have got"
+    text_uz: "Menda bor — I have got. Qisqasi — I've got. Sizda bor — you have got. We, they ham have got."
+    text_en: "I have got a cat. You have got a dog."
+    lines: ["I have got a cat.", "I've got a book.", "They have got a bike."]
+    topics: [have-got]
+  - kind: board
+    duration: 35
+    title: "He has got / She has got"
+    text_uz: "He, she, it bilan has got: He has got a phone. She has got two cats."
+    text_en: "He has got a phone. She has got two cats."
+    lines: ["He has got a phone.", "She has got two cats.", "It has got a long tail."]
+    topics: [have-got]
+  - kind: board
+    duration: 30
+    title: "Ko'plik: -s"
+    text_uz: "Bittadan ko'p bo'lsa oxiriga -s qo'shamiz: one cat — two cats, one book — three books."
+    text_en: "one cat, two cats, three books"
+    lines: ["one cat → two cats", "one book → three books"]
+    topics: [plurals]
+  - kind: outro
+    duration: 10
+    text_uz: "Zo'r! Sizda nima bor? Inglizcha ayting."
+    text_en: "What have you got?"
+dialog_cards:
+  - {a: "Have you got a pet?", b: "Yes, I have got a cat."}
+  - {a: "Has she got a bike?", b: "No, she hasn't. She has got a scooter."}
+  - {a: "How many books have you got?", b: "I have got five books."}
+quiz:
+  - kind: choice
+    prompt: "She ___ got a dog."
+    choices: ["has", "have", "is"]
+    answer: 0
+    topic: have-got
+    explanation_uz: "She bilan has got."
+  - kind: choice
+    prompt: "We ___ got two cats."
+    choices: ["have", "has", "are"]
+    answer: 0
+    topic: have-got
+    explanation_uz: "We bilan have got."
+  - kind: fill
+    prompt: "one book — three ___"
+    accepted: [books]
+    topic: plurals
+    explanation_uz: "Ko'plikda -s: books."
+  - kind: choice
+    prompt: "To'g'ri gapni tanlang."
+    choices: ["He has got a bike.", "He have got a bike.", "He got have a bike."]
+    answer: 0
+    topic: have-got
+    explanation_uz: "He has got ..."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: cat, right: mushuk}
+      - {left: dog, right: it}
+      - {left: book, right: kitob}
+    topic: have-got
+    explanation_uz: "cat mushuk, dog it, book kitob."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: I have got a cat. She has got a dog."
+    prompt_en: "I have got a cat. She has got a dog."
+    expected: ["I have got a cat. She has got a dog.", "I've got a cat. She's got a dog."]
+    topics: [have-got]
+  - kind: qa
+    prompt_uz: "Savolga javob bering: Have you got a pet?"
+    prompt_en: "Have you got a pet?"
+    expected: ["Yes, I have got a cat.", "Yes, I have got a dog.", "No, I haven't.", "Yes, I have.",
+               "No, I have not got a pet."]
+    keywords: [pet, cat, dog]
+    topics: [have-got]
+writing:
+  - prompt_uz: "Sizda va do'stingizda nima bor? 3–5 gap yozing."
+    prompt_en: "What have you and your friend got?"
+    min_sentences: 3
+    max_sentences: 5
+    topics: [have-got, plurals]

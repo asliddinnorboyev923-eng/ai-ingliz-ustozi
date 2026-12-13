@@ -23,7 +23,9 @@ class IsSchoolAdmin(BasePermission):
 
     def has_permission(self, request, view):
         u = request.user
-        return bool(u and u.is_authenticated and (u.role in {User.Role.SCHOOL_ADMIN, User.Role.ADMIN} or u.is_superuser))
+        return bool(
+            u and u.is_authenticated and (u.role in {User.Role.SCHOOL_ADMIN, User.Role.ADMIN} or u.is_superuser)
+        )
 
 
 def teacher_classrooms(user):

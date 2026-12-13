@@ -1,9 +1,9 @@
-from functools import lru_cache
+from functools import cache
 
 from django.conf import settings
 
 
-@lru_cache(maxsize=None)
+@cache
 def _llm(name: str):
     if name == "fake":
         from ai.providers.fake import FakeLLM
@@ -16,7 +16,7 @@ def _llm(name: str):
     raise ValueError(f"Noma'lum LLM_PROVIDER: {name}")
 
 
-@lru_cache(maxsize=None)
+@cache
 def _stt(name: str):
     if name == "fake":
         from ai.providers.fake import FakeSTT
@@ -29,7 +29,7 @@ def _stt(name: str):
     raise ValueError(f"Noma'lum STT_PROVIDER: {name}")
 
 
-@lru_cache(maxsize=None)
+@cache
 def _tts(name: str):
     if name == "fake":
         from ai.providers.fake import FakeTTS

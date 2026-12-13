@@ -1,0 +1,90 @@
+# NAMUNA: C guruh (10–11-sinf, Multilevel tayyorgarlik). To'liq kurs 30 dars.
+slug: c-01
+module: c-m1
+order: 1
+title: "Fikr bildirish va dalil keltirish"
+title_en: "Giving opinions"
+topics: [opinion-essay, discourse-markers]
+vocabulary:
+  - {en: in my opinion, uz: menimcha}
+  - {en: on the other hand, uz: boshqa tomondan}
+  - {en: moreover, uz: bundan tashqari}
+  - {en: therefore, uz: shuning uchun}
+  - {en: to sum up, uz: xulosa qilib aytganda}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun Multilevel imtihonidagi fikr bildirish topshiriqlariga tayyorlanamiz."
+    text_en: "Giving opinions."
+  - kind: board
+    duration: 40
+    title: "Opinion phrases"
+    text_uz: "Fikr bildirish: In my opinion, I believe, From my point of view. Faqat 'I think' bilan cheklanmang."
+    text_en: "In my opinion, school uniforms are useful. I strongly believe that..."
+    lines: ["In my opinion, ...", "I strongly believe that ...", "From my point of view, ..."]
+    topics: [opinion-essay]
+  - kind: board
+    duration: 45
+    title: "Structure: PEEL"
+    text_uz: "Har bir abzats: Point (fikr), Explain (izoh), Example (misol), Link (xulosaga bog'lash)."
+    text_en: "Point, Explain, Example, Link."
+    lines: ["P — Point", "E — Explain", "E — Example", "L — Link"]
+    topics: [opinion-essay]
+  - kind: board
+    duration: 35
+    title: "Discourse markers"
+    text_uz: "Bog'lovchilar: moreover, however, on the other hand, therefore, to sum up."
+    text_en: "Moreover, ... However, ... Therefore, ... To sum up, ..."
+    lines: ["Moreover — bundan tashqari", "However — biroq", "Therefore — shuning uchun", "To sum up — xulosa"]
+    topics: [discourse-markers]
+  - kind: outro
+    duration: 10
+    text_uz: "Endi fikringizni yozib va gapirib ko'ring."
+    text_en: "Your turn."
+dialog_cards:
+  - {a: "Should students have homework every day?", b: "In my opinion, ... because ..."}
+  - {a: "Is social media good for teenagers?", b: "On the one hand, ... On the other hand, ..."}
+quiz:
+  - kind: choice
+    prompt: "___, online learning saves time. However, it can be lonely."
+    choices: ["On the one hand", "Therefore", "Finally"]
+    answer: 0
+    topic: discourse-markers
+    explanation_uz: "Ikki tomonni solishtirish: On the one hand ... However ..."
+  - kind: choice
+    prompt: "Qaysi biri xulosa boshlaydi?"
+    choices: ["To sum up,", "Moreover,", "For example,"]
+    answer: 0
+    topic: discourse-markers
+    explanation_uz: "To sum up — xulosa qilib aytganda."
+  - kind: fill
+    prompt: "In my ___, sport is important."
+    accepted: [opinion]
+    topic: opinion-essay
+    explanation_uz: "In my opinion — menimcha."
+  - kind: choice
+    prompt: "PEEL'dagi ikkinchi E nimani bildiradi?"
+    choices: ["Example", "Ending", "Explain"]
+    answer: 0
+    topic: opinion-essay
+    explanation_uz: "Point, Explain, Example, Link."
+  - kind: choice
+    prompt: "It was raining. ___, the match was cancelled."
+    choices: ["Therefore", "However", "Moreover"]
+    answer: 0
+    topic: discourse-markers
+    explanation_uz: "Natija: therefore — shuning uchun."
+speaking:
+  - kind: open
+    prompt_uz: "Savolga javob bering (30 soniya): Should students wear school uniforms? Why?"
+    prompt_en: "Should students wear school uniforms? Why?"
+    expected: []
+    keywords: [opinion, uniform, because]
+    topics: [opinion-essay, discourse-markers]
+writing:
+  - prompt_uz: "Mavzu: 'Mobile phones should be banned at school.' Fikringizni 6–10 gapda yozing."
+    prompt_en: "Mobile phones should be banned at school. Do you agree?"
+    min_sentences: 6
+    max_sentences: 10
+    topics: [opinion-essay, discourse-markers]

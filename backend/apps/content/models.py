@@ -50,7 +50,9 @@ class Lesson(models.Model):
     duration_seconds = models.PositiveIntegerField(default=0)
     topics = models.ManyToManyField(Topic, blank=True, related_name="lessons")
     vocabulary = models.JSONField(default=list, blank=True, help_text='[{"en": "hello", "uz": "salom"}]')
-    script = models.JSONField(default=dict, blank=True, help_text="YAML ssenariy (video va AI ustoz uchun yagona manba)")
+    script = models.JSONField(
+        default=dict, blank=True, help_text="YAML ssenariy (video va AI ustoz uchun yagona manba)"
+    )
     is_published = models.BooleanField(default=True)
 
     class Meta:

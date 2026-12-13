@@ -48,8 +48,10 @@ def weak_topics(students, top: int = 5) -> list[dict]:
     names = _topic_names()
     counts = error_topics(students)
     ranked = sorted(counts.items(), key=lambda kv: (-kv[1]["count"], kv[0]))[:top]
-    return [{"topic": slug, "name_uz": names.get(slug, slug), "errors": v["count"], "students": len(v["students"])}
-            for slug, v in ranked]
+    return [
+        {"topic": slug, "name_uz": names.get(slug, slug), "errors": v["count"], "students": len(v["students"])}
+        for slug, v in ranked
+    ]
 
 
 def last_activity(student: StudentProfile):
@@ -73,10 +75,15 @@ def student_row(student: StudentProfile) -> dict:
     qavg = round(sum(q.score_10 for q in quizzes) / len(quizzes), 1) if quizzes else None
     inactive = not last or last < timezone.now() - timedelta(days=INACTIVE_DAYS)
     return {
-        "id": student.pk, "display_name": student.display_name, "persona": student.persona,
-        "lessons_completed": done, "speaking_avg": round(sp, 1) if sp is not None else None,
-        "writing_avg": round(wr, 1) if wr is not None else None, "quiz_avg": qavg,
-        "last_activity": last.isoformat() if last else None, "inactive": inactive,
+        "id": student.pk,
+        "display_name": student.display_name,
+        "persona": student.persona,
+        "lessons_completed": done,
+        "speaking_avg": round(sp, 1) if sp is not None else None,
+        "writing_avg": round(wr, 1) if wr is not None else None,
+        "quiz_avg": qavg,
+        "last_activity": last.isoformat() if last else None,
+        "inactive": inactive,
         "has_ai_consent": student.has_ai_consent(),
     }
 
@@ -100,9 +107,11 @@ def student_detail(student: StudentProfile) -> dict:
         **student_row(student),
         "weak_topics": weak_topics([student]),
         "limits": limits.status(student),
-        "limit_overrides": {"daily_speaking_seconds": student.daily_speaking_seconds,
-                            "daily_writing_texts": student.daily_writing_texts,
-                            "daily_tutor_questions": student.daily_tutor_questions},
+        "limit_overrides": {
+            "daily_speaking_seconds": student.daily_speaking_seconds,
+            "daily_writing_texts": student.daily_writing_texts,
+            "daily_tutor_questions": student.daily_tutor_questions,
+        },
         "speaking": SpeakingAttemptSerializer(student.speaking_attempts.all()[:15], many=True).data,
         "writing": WritingSubmissionSerializer(student.writing_submissions.all()[:15], many=True).data,
         "quizzes": QuizAttemptSerializer(student.quiz_attempts.all()[:15], many=True).data,
@@ -131,9 +140,13 @@ def pilot_metrics(classrooms) -> dict:
                 diffs.append(abs(a.teacher_score - a.overall))
         pre, post = _test_avg(students, Quiz.Kind.PRETEST), _test_avg(students, Quiz.Kind.POSTTEST)
         row = {
-            "classroom_id": c.pk, "name": str(c), "uses_platform": c.uses_platform, "students": len(students),
+            "classroom_id": c.pk,
+            "name": str(c),
+            "uses_platform": c.uses_platform,
+            "students": len(students),
             "weekly_active_percent": round(100 * active / len(students), 1) if students else 0,
-            "pretest_avg": pre, "posttest_avg": post,
+            "pretest_avg": pre,
+            "posttest_avg": post,
             "growth": round(post - pre, 2) if pre is not None and post is not None else None,
             "ai_teacher_mean_abs_diff": round(sum(diffs) / len(diffs), 2) if diffs else None,
             "reviewed_attempts": len(diffs),
@@ -144,15 +157,20 @@ def pilot_metrics(classrooms) -> dict:
         by_group["platform" if c.uses_platform else "control"].append(row)
     for key, rows in by_group.items():
         growths = [r["growth"] for r in rows if r["growth"] is not None]
-        out["groups"][key] = {"classes": len(rows),
-                              "avg_growth": round(sum(growths) / len(growths), 2) if growths else None}
+        out["groups"][key] = {
+            "classes": len(rows),
+            "avg_growth": round(sum(growths) / len(growths), 2) if growths else None,
+        }
     return out
 
 
 def daily_costs(day) -> list[dict]:
     """Bir kunlik AI xarajati o'quvchi bo'yicha (so'mda)."""
-    rows = (AICall.objects.filter(created_at__date=day, student__isnull=False)
-            .values("student_id", "student__display_name").annotate(usd=Sum("cost_usd")))
+    rows = (
+        AICall.objects.filter(created_at__date=day, student__isnull=False)
+        .values("student_id", "student__display_name")
+        .annotate(usd=Sum("cost_usd"))
+    )
     out = []
     for r in rows:
         uzs = float(r["usd"] or 0) * settings.USD_TO_UZS

@@ -15,8 +15,10 @@ def ask(request, slug):
     student = request.user.student
     lesson = get_object_or_404(Lesson, slug=slug, module__course__group=student.group, is_published=True)
     if settings.REQUIRE_AI_CONSENT and not student.has_ai_consent():
-        return Response({"code": "consent_required",
-                         "detail": "AI ustozdan foydalanish uchun ota-onangizning roziligi kerak."}, status=403)
+        return Response(
+            {"code": "consent_required", "detail": "AI ustozdan foydalanish uchun ota-onangizning roziligi kerak."},
+            status=403,
+        )
     question = (request.data.get("question") or "").strip()
     if not question:
         return Response({"detail": "Savol bo'sh."}, status=400)
@@ -29,11 +31,26 @@ def ask(request, slug):
     try:
         limits.consume_question(student)
     except limits.LimitReached as exc:
-        return Response({"code": "limit_reached", "kind": exc.kind, "detail": limit_message(student.persona, student),
-                         "limits": limits.status(student)}, status=429)
+        return Response(
+            {
+                "code": "limit_reached",
+                "kind": exc.kind,
+                "detail": limit_message(student.persona, student),
+                "limits": limits.status(student),
+            },
+            status=429,
+        )
     tq = pipeline.ask(student=student, lesson=lesson, second=second, question=question)
-    return Response({"id": tq.pk, "verdict": tq.verdict, "allowed": tq.allowed, "answer": tq.answer,
-                     "limits": limits.status(student)}, status=201)
+    return Response(
+        {
+            "id": tq.pk,
+            "verdict": tq.verdict,
+            "allowed": tq.allowed,
+            "answer": tq.answer,
+            "limits": limits.status(student),
+        },
+        status=201,
+    )
 
 
 @api_view(["GET"])

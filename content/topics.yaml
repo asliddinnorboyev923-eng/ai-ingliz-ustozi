@@ -1,0 +1,31 @@
+# Grammatika va lug'at mavzulari. slug — AI xato tahlili va o'qituvchi panelidagi "zaif mavzular" shunga tayanadi.
+A:
+  - {slug: greetings, name: Greetings, name_uz: Salomlashish}
+  - {slug: to-be, name: "To be (am/is/are)", name_uz: "To be fe'li (am/is/are)"}
+  - {slug: pronouns, name: Personal pronouns, name_uz: Kishilik olmoshlari}
+  - {slug: possessives, name: "Possessives (my/your/his/her)", name_uz: "Egalik (my/your/his/her)"}
+  - {slug: family, name: Family words, name_uz: Oila a'zolari}
+  - {slug: numbers-age, name: Numbers and age, name_uz: Raqamlar va yosh}
+  - {slug: colors-objects, name: Colors and objects, name_uz: Ranglar va narsalar}
+  - {slug: articles, name: "Articles (a/an)", name_uz: "Artikllar (a/an)"}
+  - {slug: this-that, name: "This/that", name_uz: "This/that (bu/u)"}
+  - {slug: plurals, name: Plural nouns, name_uz: Ko'plik shakli}
+  - {slug: have-got, name: "Have got / has got", name_uz: "Have got / has got"}
+  - {slug: present-simple, name: Present Simple, name_uz: "Hozirgi oddiy zamon"}
+  - {slug: daily-routine, name: Daily routine words, name_uz: Kundalik ishlar so'zlari}
+  - {slug: capital-letters, name: Capital letters, name_uz: Katta harflar}
+  - {slug: punctuation, name: Punctuation, name_uz: Tinish belgilari}
+  - {slug: pronunciation, name: Pronunciation, name_uz: Talaffuz}
+B:
+  - {slug: past-simple, name: Past Simple, name_uz: "O'tgan oddiy zamon"}
+  - {slug: present-continuous, name: Present Continuous, name_uz: "Hozirgi davomiy zamon"}
+  - {slug: comparatives, name: Comparatives, name_uz: Sifat darajalari}
+  - {slug: future-going-to, name: "Future: going to", name_uz: "Kelasi zamon: going to"}
+  - {slug: modals-can-must, name: "Can / must", name_uz: "Can / must modal fe'llari"}
+  - {slug: linking-words, name: Linking words, name_uz: "Bog'lovchilar"}
+C:
+  - {slug: present-perfect, name: Present Perfect, name_uz: "Hozirgi tugallangan zamon"}
+  - {slug: conditionals, name: Conditionals, name_uz: Shart gaplar}
+  - {slug: passive-voice, name: Passive voice, name_uz: Majhul nisbat}
+  - {slug: opinion-essay, name: Opinion essay, name_uz: Fikr bildiruvchi insho}
+  - {slug: discourse-markers, name: Discourse markers, name_uz: Nutq bog'lovchilari}

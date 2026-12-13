@@ -1,8 +1,8 @@
-""""Ustozdan so'rash": savol turlagich + javob. Erkin chat yo'q, faqat o'tilgan mavzular."""
+""" "Ustozdan so'rash": savol turlagich + javob. Erkin chat yo'q, faqat o'tilgan mavzular."""
 
 import json
 
-from ai.privacy import redact_pii
+from ai.privacy import redact_with_map, restore_pii
 from ai.prompts import load_prompt, persona_prompt
 from apps.ops import services
 from apps.tutor.models import TutorQuestion
@@ -37,7 +37,7 @@ def context_for(lesson, second: float) -> dict:
         if s.start_seconds <= second < s.end_seconds or (second >= s.start_seconds and i == len(segs) - 1):
             current_idx = i
             break
-    window = segs[max(0, current_idx - 1): current_idx + 2]
+    window = segs[max(0, current_idx - 1) : current_idx + 2]
     current = segs[current_idx] if segs else None
     return {
         "segment_text_uz": current.text_uz if current else "",
@@ -50,21 +50,35 @@ def context_for(lesson, second: float) -> dict:
 
 
 def ask(*, student, lesson, second: float, question: str) -> TutorQuestion:
-    ref_obj = TutorQuestion(student=student, lesson=lesson, video_second=second, question=question[:300],
-                            persona=student.persona)
+    ref_obj = TutorQuestion(
+        student=student, lesson=lesson, video_second=second, question=question[:300], persona=student.persona
+    )
     ctx = context_for(lesson, second)
-    safe_q = redact_pii(question[:300], names=[student.display_name])
+    safe_q, pii_map = redact_with_map(question[:300], names=[student.display_name])
     payload = {"question": safe_q, **ctx}
-    cls = services.llm_json(task="tutor_classify", system=load_prompt("tutor_classify"),
-                            user=json.dumps(payload, ensure_ascii=False), schema=CLASSIFY_SCHEMA, student=student,
-                            ref="tutor", max_tokens=200).data
+    cls = services.llm_json(
+        task="tutor_classify",
+        system=load_prompt("tutor_classify"),
+        user=json.dumps(payload, ensure_ascii=False),
+        schema=CLASSIFY_SCHEMA,
+        student=student,
+        ref="tutor",
+        max_tokens=200,
+    ).data
     verdict = cls.get("verdict", "out_of_scope")
     ref_obj.verdict = verdict
     if verdict == TutorQuestion.Verdict.IN_SCOPE:
         system = load_prompt("tutor_answer").format(group=student.group, persona=persona_prompt(student.persona))
-        ans = services.llm_json(task="tutor_answer", system=system, user=json.dumps(payload, ensure_ascii=False),
-                                schema=ANSWER_SCHEMA, student=student, ref="tutor", max_tokens=500).data
-        words = ans.get("answer", "").split()
+        ans = services.llm_json(
+            task="tutor_answer",
+            system=system,
+            user=json.dumps(payload, ensure_ascii=False),
+            schema=ANSWER_SCHEMA,
+            student=student,
+            ref="tutor",
+            max_tokens=500,
+        ).data
+        words = restore_pii(ans.get("answer", ""), pii_map).split()
         ref_obj.answer = " ".join(words[:90])
         ref_obj.allowed = True
     elif verdict == TutorQuestion.Verdict.INAPPROPRIATE:
@@ -76,4 +90,3 @@ def ask(*, student, lesson, second: float, question: str) -> TutorQuestion:
         ref_obj.rejection_reason = cls.get("reason", "")[:200]
     ref_obj.save()
     return ref_obj
-

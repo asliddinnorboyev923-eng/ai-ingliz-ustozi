@@ -1,0 +1,99 @@
+slug: a-07
+module: a-m2
+order: 3
+title: "Kundalik ishlar"
+title_en: "My day"
+topics: [present-simple, daily-routine]
+vocabulary:
+  - {en: get up, uz: o'rnidan turmoq}
+  - {en: go to school, uz: maktabga bormoq}
+  - {en: eat breakfast, uz: nonushta qilmoq}
+  - {en: play, uz: o'ynamoq}
+  - {en: every day, uz: har kuni}
+  - {en: at seven o'clock, uz: soat yettida}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun kundalik ishlarimiz haqida gapiramiz."
+    text_en: "My day!"
+  - kind: board
+    duration: 35
+    title: "I get up at 7"
+    text_uz: "Har kuni qiladigan ishlarni hozirgi oddiy zamonda aytamiz: I get up at seven. I go to school."
+    text_en: "I get up at seven. I go to school. I play football."
+    lines: ["I get up at seven.", "I go to school.", "I play football."]
+    topics: [present-simple, daily-routine]
+  - kind: board
+    duration: 40
+    title: "He gets up / She plays"
+    text_uz: "He, she, it bilan fe'lga -s qo'shiladi: he gets up, she plays, he goes. Bu juda ko'p unutiladi!"
+    text_en: "He gets up at seven. She plays tennis. He goes to school."
+    lines: ["He gets up at seven.", "She plays tennis.", "He goes to school."]
+    topics: [present-simple]
+  - kind: board
+    duration: 30
+    title: "don't / doesn't"
+    text_uz: "Inkor: I don't play. He doesn't play — doesn't dan keyin -s qo'shilmaydi."
+    text_en: "I don't play chess. He doesn't play chess."
+    lines: ["I don't play chess.", "He doesn't play chess."]
+    topics: [present-simple]
+  - kind: outro
+    duration: 10
+    text_uz: "Barakalla! Kuningizni inglizcha aytib bering."
+    text_en: "Tell me about your day."
+dialog_cards:
+  - {a: "What time do you get up?", b: "I get up at seven o'clock."}
+  - {a: "Does your brother play football?", b: "Yes, he plays football every day."}
+  - {a: "Do you eat breakfast?", b: "Yes, I eat breakfast at half past seven."}
+quiz:
+  - kind: choice
+    prompt: "She ___ to school every day."
+    choices: ["goes", "go", "going"]
+    answer: 0
+    topic: present-simple
+    explanation_uz: "She bilan fe'lga -s/-es: goes."
+  - kind: choice
+    prompt: "I ___ football after school."
+    choices: ["play", "plays", "playing"]
+    answer: 0
+    topic: present-simple
+    explanation_uz: "I bilan fe'l o'zgarmaydi: I play."
+  - kind: fill
+    prompt: "He ___ up at seven. (get)"
+    accepted: [gets]
+    topic: present-simple
+    explanation_uz: "He bilan -s: gets."
+  - kind: choice
+    prompt: "He ___ like milk."
+    choices: ["doesn't", "don't", "isn't"]
+    answer: 0
+    topic: present-simple
+    explanation_uz: "He bilan inkor — doesn't."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: get up, right: o'rnidan turmoq}
+      - {left: go to school, right: maktabga bormoq}
+      - {left: every day, right: har kuni}
+    topic: daily-routine
+    explanation_uz: "get up — turmoq, go to school — maktabga bormoq, every day — har kuni."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: I get up at seven. I go to school."
+    prompt_en: "I get up at seven. I go to school."
+    expected: ["I get up at seven. I go to school.", "I get up at 7. I go to school."]
+    topics: [present-simple, daily-routine]
+  - kind: qa
+    prompt_uz: "Savolga javob bering: What time do you get up?"
+    prompt_en: "What time do you get up?"
+    expected: ["I get up at seven.", "I get up at seven o'clock.", "I get up at six.", "I get up at eight.",
+               "I get up at 7."]
+    keywords: [get, up, seven, o'clock]
+    topics: [present-simple]
+writing:
+  - prompt_uz: "Kuningiz haqida 4–5 gap yozing: qachon turasiz, nima qilasiz."
+    prompt_en: "Write about your day."
+    min_sentences: 4
+    max_sentences: 5
+    topics: [present-simple, daily-routine]

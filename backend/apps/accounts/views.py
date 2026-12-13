@@ -54,11 +54,17 @@ def teacher_login(request):
 def classroom_by_code(request, code: str):
     """Sinf rejimi / QR: sinf kodi bo'yicha o'quvchilar ro'yxati (faqat ism, PIN alohida)."""
     classroom = get_object_or_404(Classroom, join_code=code.upper())
-    return Response({
-        "classroom": {"grade": classroom.grade, "letter": classroom.letter, "group": classroom.group,
-                      "school": classroom.school.name},
-        "students": StudentPublicSerializer(classroom.students.all(), many=True).data,
-    })
+    return Response(
+        {
+            "classroom": {
+                "grade": classroom.grade,
+                "letter": classroom.letter,
+                "group": classroom.group,
+                "school": classroom.school.name,
+            },
+            "students": StudentPublicSerializer(classroom.students.all(), many=True).data,
+        }
+    )
 
 
 @api_view(["POST"])

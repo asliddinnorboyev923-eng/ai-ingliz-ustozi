@@ -42,11 +42,21 @@ def status(student) -> dict:
     u = usage_for(student)
     return {
         "date": u.date.isoformat(),
-        "speaking": {"used_seconds": round(u.speaking_seconds), "limit_seconds": lim.speaking_seconds,
-                     "left_seconds": max(0, lim.speaking_seconds - round(u.speaking_seconds))},
-        "writing": {"used": u.writing_count, "limit": lim.writing_texts, "left": max(0, lim.writing_texts - u.writing_count)},
-        "questions": {"used": u.questions_count, "limit": lim.tutor_questions,
-                      "left": max(0, lim.tutor_questions - u.questions_count)},
+        "speaking": {
+            "used_seconds": round(u.speaking_seconds),
+            "limit_seconds": lim.speaking_seconds,
+            "left_seconds": max(0, lim.speaking_seconds - round(u.speaking_seconds)),
+        },
+        "writing": {
+            "used": u.writing_count,
+            "limit": lim.writing_texts,
+            "left": max(0, lim.writing_texts - u.writing_count),
+        },
+        "questions": {
+            "used": u.questions_count,
+            "limit": lim.tutor_questions,
+            "left": max(0, lim.tutor_questions - u.questions_count),
+        },
     }
 
 

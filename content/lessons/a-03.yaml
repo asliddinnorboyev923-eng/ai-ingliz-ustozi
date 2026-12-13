@@ -1,0 +1,99 @@
+slug: a-03
+module: a-m1
+order: 3
+title: "Oila"
+title_en: "My family"
+topics: [family, possessives]
+vocabulary:
+  - {en: mother, uz: ona}
+  - {en: father, uz: ota}
+  - {en: brother, uz: aka / uka}
+  - {en: sister, uz: opa / singil}
+  - {en: grandmother, uz: buvi}
+  - {en: grandfather, uz: bobo}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun oilamiz haqida gapiramiz."
+    text_en: "This is my family."
+  - kind: board
+    duration: 35
+    title: "Family"
+    text_uz: "Ona — mother, ota — father. Aka yoki uka — brother, opa yoki singil — sister."
+    text_en: "mother, father, brother, sister"
+    lines: ["mother", "father", "brother", "sister"]
+    topics: [family]
+  - kind: board
+    duration: 35
+    title: "my / your / his / her"
+    text_uz: "Mening — my, sening — your, uning (o'g'il) — his, uning (qiz) — her."
+    text_en: "my mother, your father, his sister, her brother"
+    lines: ["This is my mother.", "Is this your father?", "His sister is Malika.", "Her brother is Bobur."]
+    topics: [possessives]
+  - kind: example
+    duration: 30
+    title: "This is my family"
+    text_uz: "Rasmga qarab oilani tanishtiramiz: This is ... — bu ..."
+    text_en: "This is my mother. This is my father. This is my sister."
+    lines: ["This is my mother.", "This is my father.", "This is my sister."]
+    topics: [family, possessives, this-that]
+  - kind: outro
+    duration: 10
+    text_uz: "Barakalla! Endi oilangiz haqida gapirib ko'ring."
+    text_en: "Tell me about your family."
+dialog_cards:
+  - {a: "Who is this?", b: "This is my mother."}
+  - {a: "Have you got a brother?", b: "Yes, I have. His name is Bobur."}
+  - {a: "Is this your sister?", b: "Yes, it is. Her name is Malika."}
+quiz:
+  - kind: choice
+    prompt: "\"Buvi\" inglizchasi?"
+    choices: ["grandmother", "grandfather", "mother"]
+    answer: 0
+    topic: family
+    explanation_uz: "grandmother — buvi, grandfather — bobo."
+  - kind: choice
+    prompt: "This is Malika. ___ brother is Bobur."
+    choices: ["Her", "His", "My"]
+    answer: 0
+    topic: possessives
+    explanation_uz: "Malika qiz bola, shuning uchun her (uning)."
+  - kind: choice
+    prompt: "This is Aziz. ___ sister is Laylo."
+    choices: ["His", "Her", "Your"]
+    answer: 0
+    topic: possessives
+    explanation_uz: "Aziz o'g'il bola — his."
+  - kind: fill
+    prompt: "This is ___ father. (mening)"
+    accepted: [my]
+    topic: possessives
+    explanation_uz: "mening — my."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: mother, right: ona}
+      - {left: father, right: ota}
+      - {left: sister, right: opa / singil}
+    topic: family
+    explanation_uz: "mother — ona, father — ota, sister — opa yoki singil."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: This is my mother. This is my father."
+    prompt_en: "This is my mother. This is my father."
+    expected: ["This is my mother. This is my father."]
+    topics: [family, possessives]
+  - kind: picture
+    prompt_uz: "Rasmga qarang va ayting: bu kim? (This is my sister.)"
+    prompt_en: "Who is this?"
+    image_url: ""
+    expected: ["This is my sister.", "She is my sister.", "This is my sister. Her name is Malika."]
+    keywords: [sister]
+    topics: [family]
+writing:
+  - prompt_uz: "Oilangiz haqida 3–5 gap yozing (This is my ...)."
+    prompt_en: "Write about your family."
+    min_sentences: 3
+    max_sentences: 5
+    topics: [family, possessives]

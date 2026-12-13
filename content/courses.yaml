@@ -1,0 +1,16 @@
+- group: A
+  title: "4–6-sinf: A0 → A2"
+  description: "Boshlang'ich ingliz tili: salomlashish, o'zim haqimda, oila, raqamlar, kundalik ishlar."
+  modules:
+    - {slug: a-m1, title: "1-modul: Men va oilam", order: 1}
+    - {slug: a-m2, title: "2-modul: Atrofimdagi dunyo", order: 2}
+- group: B
+  title: "7–9-sinf: A2 → B1"
+  description: "Hikoya qilish, solishtirish, rejalar haqida gapirish."
+  modules:
+    - {slug: b-m1, title: "1-modul: Mening hikoyam", order: 1}
+- group: C
+  title: "10–11-sinf: B1 → B2, Multilevel tayyorgarlik"
+  description: "Fikr bildirish, insho, Multilevel imtihon formatiga tayyorgarlik."
+  modules:
+    - {slug: c-m1, title: "1-modul: Fikr va dalil", order: 1}

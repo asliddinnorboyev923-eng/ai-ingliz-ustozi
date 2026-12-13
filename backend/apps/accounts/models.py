@@ -72,7 +72,11 @@ class Classroom(models.Model):
     grade = models.PositiveSmallIntegerField(validators=[MinValueValidator(4), MaxValueValidator(11)])
     letter = models.CharField(max_length=4, blank=True)
     teacher = models.ForeignKey(
-        User, null=True, blank=True, on_delete=models.SET_NULL, related_name="classrooms",
+        User,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="classrooms",
         limit_choices_to={"role__in": ["teacher", "school_admin"]},
     )
     join_code = models.CharField(max_length=8, unique=True, default=_join_code)
@@ -97,7 +101,9 @@ class StudentProfile(models.Model):
     display_name = models.CharField(max_length=100)
     pin_hash = models.CharField(max_length=128)
     persona = models.CharField(max_length=20, choices=Persona.choices, default=Persona.MEHRIBON)
-    daily_speaking_seconds = models.PositiveIntegerField(null=True, blank=True, help_text="Bo'sh bo'lsa — standart limit")
+    daily_speaking_seconds = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Bo'sh bo'lsa — standart limit"
+    )
     daily_writing_texts = models.PositiveIntegerField(null=True, blank=True)
     daily_tutor_questions = models.PositiveIntegerField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -135,7 +141,9 @@ class Consent(models.Model):
     parent_full_name = models.CharField(max_length=150)
     parent_phone = models.CharField(max_length=20, blank=True)
     document_version = models.CharField(max_length=40)
-    ai_allowed = models.BooleanField(default=False, help_text="Ovoz va matnni chet eldagi AI xizmatiga yuborishga ruxsat")
+    ai_allowed = models.BooleanField(
+        default=False, help_text="Ovoz va matnni chet eldagi AI xizmatiga yuborishga ruxsat"
+    )
     signed_at = models.DateTimeField(auto_now_add=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
 

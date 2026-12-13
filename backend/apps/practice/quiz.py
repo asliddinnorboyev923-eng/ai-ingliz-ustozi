@@ -45,6 +45,14 @@ def grade(student, quiz: Quiz, answers: dict) -> QuizAttempt:
         given = answers.get(str(q.pk), answers.get(q.pk))
         ok = check_answer(q, given)
         score += int(ok)
-        items.append({"question": q.pk, "answer": given, "correct": ok, "topic": q.topic_slug,
-                      "correct_answer": None if ok else correct_answer(q), "explanation_uz": "" if ok else q.explanation_uz})
+        items.append(
+            {
+                "question": q.pk,
+                "answer": given,
+                "correct": ok,
+                "topic": q.topic_slug,
+                "correct_answer": None if ok else correct_answer(q),
+                "explanation_uz": "" if ok else q.explanation_uz,
+            }
+        )
     return QuizAttempt.objects.create(student=student, quiz=quiz, score=score, max_score=len(questions), answers=items)

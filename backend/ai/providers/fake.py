@@ -17,12 +17,44 @@ from ai import rules
 from ai.types import LLMResult, STTResult, TTSResult
 
 INAPPROPRIATE_WORDS = {
-    "kill", "gun", "sex", "drug", "drugs", "stupid", "idiot", "fuck", "shit", "o'ldir", "jinni", "ahmoq",
-    "qurol", "giyohvand", "aroq", "beer", "vodka", "nude",
+    "kill",
+    "gun",
+    "sex",
+    "drug",
+    "drugs",
+    "stupid",
+    "idiot",
+    "fuck",
+    "shit",
+    "o'ldir",
+    "jinni",
+    "ahmoq",
+    "qurol",
+    "giyohvand",
+    "aroq",
+    "beer",
+    "vodka",
+    "nude",
 }
 QUESTION_WORDS_UZ = (
-    "nima", "qanday", "qachon", "nega", "nimaga", "farqi", "ma'nosi", "anglatadi", "tushunmadim",
-    "qaysi", "qayerda", "misol", "why", "what", "how", "when", "which", "mean",
+    "nima",
+    "qanday",
+    "qachon",
+    "nega",
+    "nimaga",
+    "farqi",
+    "ma'nosi",
+    "anglatadi",
+    "tushunmadim",
+    "qaysi",
+    "qayerda",
+    "misol",
+    "why",
+    "what",
+    "how",
+    "when",
+    "which",
+    "mean",
 )
 
 PERSONA_TEMPLATES = {
@@ -117,7 +149,9 @@ class FakeLLM:
         base = max(0, base)
         return {
             "scores": {c["key"]: base for c in criteria},
-            "errors": [{k: e[k] for k in ("original", "correction", "type", "topic", "explanation_uz")} for e in errors],
+            "errors": [
+                {k: e[k] for k in ("original", "correction", "type", "topic", "explanation_uz")} for e in errors
+            ],
             "summary_uz": "Javob mezonlar bo'yicha baholandi (demo rejim).",
         }
 
@@ -135,8 +169,12 @@ class FakeLLM:
             fix = f"{first['original']} emas, {first['correction']}."
             key = "low" if score < 6 else "good"
             text = tpl[key].format(
-                score=score, orig=f"\"{first['original']}\"", corr=f"\"{first['correction']}\"",
-                why=first.get("explanation_uz", ""), fix=fix, tip=tip,
+                score=score,
+                orig=f'"{first["original"]}"',
+                corr=f'"{first["correction"]}"',
+                why=first.get("explanation_uz", ""),
+                fix=fix,
+                tip=tip,
             )
         elif score >= 8:
             text = tpl["great"].format(score=score, tip=tip)
@@ -191,7 +229,7 @@ def _guess_seconds(audio: bytes) -> float:
     try:
         with wave.open(io.BytesIO(audio)) as w:
             return w.getnframes() / float(w.getframerate())
-    except Exception:  # noqa: BLE001 — har qanday format bo'lishi mumkin
+    except Exception:
         return 0.0
 
 
@@ -211,7 +249,9 @@ class FakeTTS:
             w.setframerate(rate)
             freq = 440 + (sum(map(ord, voice)) % 200)
             frames = b"".join(
-                struct.pack("<h", int(3000 * math.sin(2 * math.pi * freq * i / rate) * (1 if (i // 800) % 2 == 0 else 0)))
+                struct.pack(
+                    "<h", int(3000 * math.sin(2 * math.pi * freq * i / rate) * (1 if (i // 800) % 2 == 0 else 0))
+                )
                 for i in range(n)
             )
             w.writeframes(frames)

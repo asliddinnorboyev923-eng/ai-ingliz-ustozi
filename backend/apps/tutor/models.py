@@ -5,7 +5,7 @@ from apps.content.models import Lesson
 
 
 class TutorQuestion(models.Model):
-    """"Ustozdan so'rash": video to'xtatilgan daqiqaga bog'langan bitta savol (erkin chat yo'q)."""
+    """ "Ustozdan so'rash": video to'xtatilgan daqiqaga bog'langan bitta savol (erkin chat yo'q)."""
 
     class Verdict(models.TextChoices):
         IN_SCOPE = "in_scope", "Mavzu doirasida"

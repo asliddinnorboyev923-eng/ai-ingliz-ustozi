@@ -20,7 +20,10 @@ class OpenAISTT:
         data = {"model": settings.OPENAI_STT_MODEL, "language": language, "response_format": "json"}
         if hint_words:
             # Darsdagi so'zlar ko'rsatma sifatida. Grammatikani "tuzatmaslik" so'raladi.
-            data["prompt"] = "Child speaking English, transcribe exactly as said, keep grammar mistakes. Words: " + ", ".join(hint_words[:40])
+            data["prompt"] = (
+                "Child speaking English, transcribe exactly as said, keep grammar mistakes. Words: "
+                + ", ".join(hint_words[:40])
+            )
         try:
             resp = httpx.post(
                 f"{settings.OPENAI_BASE_URL.rstrip('/')}/audio/transcriptions",
@@ -34,7 +37,9 @@ class OpenAISTT:
         if resp.status_code >= 400:
             raise ProviderError(f"STT xatosi {resp.status_code}: {resp.text[:300]}")
         body = resp.json()
-        return STTResult(text=body.get("text", "").strip(), model=settings.OPENAI_STT_MODEL, seconds=float(body.get("duration") or 0))
+        return STTResult(
+            text=body.get("text", "").strip(), model=settings.OPENAI_STT_MODEL, seconds=float(body.get("duration") or 0)
+        )
 
 
 class OpenAICompatibleTTS:
@@ -47,7 +52,12 @@ class OpenAICompatibleTTS:
             resp = httpx.post(
                 f"{settings.TTS_BASE_URL.rstrip('/')}/audio/speech",
                 headers={"Authorization": f"Bearer {settings.TTS_API_KEY}"},
-                json={"model": settings.TTS_MODEL, "voice": voice, "input": text, "response_format": settings.TTS_FORMAT},
+                json={
+                    "model": settings.TTS_MODEL,
+                    "voice": voice,
+                    "input": text,
+                    "response_format": settings.TTS_FORMAT,
+                },
                 timeout=settings.AI_HTTP_TIMEOUT,
             )
         except httpx.HTTPError as exc:

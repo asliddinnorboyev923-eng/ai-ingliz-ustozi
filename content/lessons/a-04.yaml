@@ -1,0 +1,100 @@
+slug: a-04
+module: a-m1
+order: 4
+title: "Raqamlar va yosh"
+title_en: "Numbers and age"
+topics: [numbers-age, to-be]
+vocabulary:
+  - {en: one, uz: bir}
+  - {en: five, uz: besh}
+  - {en: ten, uz: o'n}
+  - {en: eleven, uz: o'n bir}
+  - {en: twelve, uz: o'n ikki}
+  - {en: years old, uz: yoshda}
+  - {en: how old, uz: necha yoshda}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun 1 dan 20 gacha sanaymiz va yoshimizni aytamiz."
+    text_en: "Numbers! One, two, three..."
+  - kind: board
+    duration: 40
+    title: "1–10"
+    text_uz: "one, two, three, four, five, six, seven, eight, nine, ten."
+    text_en: "one two three four five six seven eight nine ten"
+    lines: ["1 one  2 two  3 three  4 four  5 five", "6 six  7 seven  8 eight  9 nine  10 ten"]
+    topics: [numbers-age]
+  - kind: board
+    duration: 40
+    title: "11–20"
+    text_uz: "eleven, twelve, thirteen ... twenty. 13 dan 19 gacha oxiri -teen bilan tugaydi."
+    text_en: "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"
+    lines: ["11 eleven  12 twelve  13 thirteen", "14 fourteen ... 19 nineteen  20 twenty"]
+    topics: [numbers-age]
+  - kind: board
+    duration: 30
+    title: "How old are you?"
+    text_uz: "Yoshni so'rash: How old are you? Javob: I am eleven years old. Diqqat: I am eleven years emas, years old!"
+    text_en: "How old are you? I am eleven years old."
+    lines: ["How old are you?", "I am eleven years old.", "I'm eleven."]
+    topics: [numbers-age, to-be]
+  - kind: outro
+    duration: 10
+    text_uz: "Zo'r! Endi yoshingizni inglizcha ayting."
+    text_en: "How old are you?"
+dialog_cards:
+  - {a: "How old are you?", b: "I am eleven years old."}
+  - {a: "How old is your brother?", b: "He is fourteen."}
+  - {a: "What number is this? (7)", b: "It is seven."}
+quiz:
+  - kind: choice
+    prompt: "12 inglizcha?"
+    choices: ["twelve", "twenty", "eleven"]
+    answer: 0
+    topic: numbers-age
+    explanation_uz: "12 — twelve, 20 — twenty, 11 — eleven."
+  - kind: choice
+    prompt: "To'g'ri gapni tanlang."
+    choices: ["I am ten years old.", "I am ten years.", "I have ten years."]
+    answer: 0
+    topic: numbers-age
+    explanation_uz: "Yosh: I am ten years old (yoki I am ten)."
+  - kind: fill
+    prompt: "How ___ are you?"
+    accepted: [old]
+    topic: numbers-age
+    explanation_uz: "How old are you? — Necha yoshdasiz?"
+  - kind: choice
+    prompt: "My sister ___ nine years old."
+    choices: ["is", "are", "am"]
+    answer: 0
+    topic: to-be
+    explanation_uz: "My sister = she, shuning uchun is."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: "5", right: five}
+      - {left: "15", right: fifteen}
+      - {left: "50", right: fifty}
+    topic: numbers-age
+    explanation_uz: "5 five, 15 fifteen, 50 fifty."
+speaking:
+  - kind: repeat
+    prompt_uz: "Sanang: one, two, three, four, five."
+    prompt_en: "One, two, three, four, five."
+    expected: ["One, two, three, four, five.", "1 2 3 4 5"]
+    topics: [numbers-age, pronunciation]
+  - kind: qa
+    prompt_uz: "Savolga javob bering: How old are you?"
+    prompt_en: "How old are you?"
+    expected: ["I am ten years old.", "I am eleven years old.", "I am twelve years old.", "I am ten.", "I am eleven.",
+               "I am twelve.", "I'm eleven years old."]
+    keywords: [years, old]
+    topics: [numbers-age]
+writing:
+  - prompt_uz: "Siz va oilangiz necha yoshda? 3–4 gap yozing."
+    prompt_en: "How old are you and your family?"
+    min_sentences: 3
+    max_sentences: 4
+    topics: [numbers-age, to-be]

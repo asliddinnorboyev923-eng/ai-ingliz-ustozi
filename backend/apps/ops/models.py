@@ -16,7 +16,9 @@ class AICall(models.Model):
     provider = models.CharField(max_length=40)
     model = models.CharField(max_length=80, blank=True)
     purpose = models.CharField(max_length=60)  # speaking_score, persona_reply, writing_check, tutor_classify...
-    student = models.ForeignKey(StudentProfile, null=True, blank=True, on_delete=models.SET_NULL, related_name="ai_calls")
+    student = models.ForeignKey(
+        StudentProfile, null=True, blank=True, on_delete=models.SET_NULL, related_name="ai_calls"
+    )
     attempt_ref = models.CharField(max_length=60, blank=True, help_text="masalan: speaking:42")
     input_tokens = models.PositiveIntegerField(default=0)
     output_tokens = models.PositiveIntegerField(default=0)

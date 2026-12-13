@@ -1,0 +1,101 @@
+slug: a-08
+module: a-m2
+order: 4
+title: "Takrorlash"
+title_en: "Review"
+topics: [to-be, have-got, present-simple, articles, possessives]
+vocabulary:
+  - {en: review, uz: takrorlash}
+  - {en: favourite, uz: eng yoqtirgan}
+  - {en: best friend, uz: eng yaqin do'st}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun 1–7-darslarni takrorlaymiz va o'zimiz haqimizda to'liq hikoya qilamiz."
+    text_en: "Let's review!"
+  - kind: board
+    duration: 30
+    title: "am / is / are"
+    text_uz: "Eslaymiz: I am, he/she/it is, you/we/they are."
+    text_en: "I am Aziz. She is my sister. We are friends."
+    lines: ["I am Aziz.", "She is my sister.", "We are friends."]
+    topics: [to-be]
+  - kind: board
+    duration: 30
+    title: "have got / has got"
+    text_uz: "I have got, he/she has got."
+    text_en: "I have got a dog. My sister has got a cat."
+    lines: ["I have got a dog.", "My sister has got a cat."]
+    topics: [have-got]
+  - kind: board
+    duration: 30
+    title: "I play / He plays"
+    text_uz: "He, she bilan fe'lga -s: He plays. I play."
+    text_en: "I play football. My brother plays chess."
+    lines: ["I play football.", "My brother plays chess."]
+    topics: [present-simple]
+  - kind: example
+    duration: 35
+    title: "Men haqimda hikoya"
+    text_uz: "Barcha mavzularni birlashtirgan kichik hikoya."
+    text_en: "Hello! I am Aziz. I am eleven years old. I have got a sister. Her name is Malika. I get up at seven and I go to school."
+    lines: ["Hello! I am Aziz.", "I am eleven years old.", "I have got a sister. Her name is Malika.",
+            "I get up at seven and I go to school."]
+    topics: [to-be, have-got, present-simple, possessives]
+  - kind: outro
+    duration: 10
+    text_uz: "Ajoyib! Siz 1-bosqichni tugatdingiz. Endi nazorat testini ishlang."
+    text_en: "Great job!"
+dialog_cards:
+  - {a: "Tell me about you.", b: "I am Aziz. I am eleven. I have got a sister."}
+  - {a: "What does your sister do after school?", b: "She plays tennis."}
+  - {a: "What is your favourite color?", b: "My favourite color is green."}
+quiz:
+  - kind: choice
+    prompt: "My brother ___ got a bike."
+    choices: ["has", "have", "is"]
+    answer: 0
+    topic: have-got
+    explanation_uz: "My brother = he → has got."
+  - kind: choice
+    prompt: "We ___ in the fifth grade."
+    choices: ["are", "is", "am"]
+    answer: 0
+    topic: to-be
+    explanation_uz: "We are."
+  - kind: choice
+    prompt: "She ___ English every day."
+    choices: ["studies", "study", "studys"]
+    answer: 0
+    topic: present-simple
+    explanation_uz: "study → studies (y → ies)."
+  - kind: fill
+    prompt: "This is ___ orange."
+    accepted: [an]
+    topic: articles
+    explanation_uz: "orange unli bilan boshlanadi — an."
+  - kind: choice
+    prompt: "This is Laylo. ___ cat is white."
+    choices: ["Her", "His", "Its"]
+    answer: 0
+    topic: possessives
+    explanation_uz: "Laylo qiz — her."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: I am eleven years old. I have got a sister."
+    prompt_en: "I am eleven years old. I have got a sister."
+    expected: ["I am eleven years old. I have got a sister.", "I'm eleven years old. I've got a sister."]
+    topics: [to-be, have-got]
+  - kind: qa
+    prompt_uz: "O'zingiz haqingizda 2–3 gap ayting."
+    prompt_en: "Tell me about you."
+    expected: []
+    keywords: [I, am, have, got]
+    topics: [to-be, have-got, present-simple]
+writing:
+  - prompt_uz: "O'zingiz haqingizda 5 gaplik hikoya yozing: ism, yosh, oila, kun tartibi."
+    prompt_en: "Write about you: name, age, family, your day."
+    min_sentences: 4
+    max_sentences: 6
+    topics: [to-be, have-got, present-simple]

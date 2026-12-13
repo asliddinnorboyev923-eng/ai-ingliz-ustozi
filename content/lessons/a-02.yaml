@@ -1,0 +1,107 @@
+slug: a-02
+module: a-m1
+order: 2
+title: "O'zim haqimda"
+title_en: "About me: I am ..."
+topics: [to-be, pronouns]
+vocabulary:
+  - {en: student, uz: o'quvchi}
+  - {en: happy, uz: xursand}
+  - {en: tall, uz: baland bo'yli}
+  - {en: from, uz: -dan (qayerdan)}
+  - {en: Uzbekistan, uz: O'zbekiston}
+  - {en: friend, uz: do'st}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Salom! Bugun o'zimiz haqimizda gapiramiz: I am, you are, he is."
+    text_en: "Today: I am, you are, he is, she is."
+  - kind: board
+    duration: 35
+    title: "I am / You are"
+    text_uz: "Men — I am. Sen yoki siz — you are. Masalan: I am a student. You are my friend."
+    text_en: "I am a student. You are my friend."
+    lines: ["I am a student.", "You are my friend."]
+    topics: [to-be, pronouns]
+  - kind: board
+    duration: 35
+    title: "He is / She is / It is"
+    text_uz: "U (o'g'il bola) — he is. U (qiz bola) — she is. Narsa yoki hayvon — it is."
+    text_en: "He is tall. She is happy. It is a cat."
+    lines: ["He is tall.", "She is happy.", "It is a cat."]
+    topics: [to-be, pronouns]
+  - kind: board
+    duration: 30
+    title: "We are / They are"
+    text_uz: "Biz — we are. Ular — they are. Qisqa shakllari: I'm, you're, he's, she's, we're, they're."
+    text_en: "We are students. They are from Uzbekistan."
+    lines: ["We are students.", "They are from Uzbekistan.", "I'm = I am"]
+    topics: [to-be]
+  - kind: example
+    duration: 25
+    title: "Men haqimda"
+    text_uz: "Kichik misol: o'quvchi o'zi haqida gapirmoqda."
+    text_en: "I am Aziz. I am eleven. I am from Samarkand. I am happy."
+    dialog:
+      - ["Aziz", "I am Aziz. I am from Samarkand."]
+      - ["Aziz", "I am a student. I am happy!"]
+    topics: [to-be]
+  - kind: outro
+    duration: 10
+    text_uz: "Zo'r! Esda tuting: I — am, he/she/it — is, you/we/they — are."
+    text_en: "I am, he is, they are."
+dialog_cards:
+  - {a: "Are you a student?", b: "Yes, I am a student."}
+  - {a: "Where are you from?", b: "I am from Uzbekistan."}
+  - {a: "Is she happy?", b: "Yes, she is happy."}
+quiz:
+  - kind: choice
+    prompt: "She ___ my friend."
+    choices: ["is", "am", "are"]
+    answer: 0
+    topic: to-be
+    explanation_uz: "She bilan is ishlatiladi."
+  - kind: choice
+    prompt: "They ___ students."
+    choices: ["are", "is", "am"]
+    answer: 0
+    topic: to-be
+    explanation_uz: "They bilan are ishlatiladi."
+  - kind: fill
+    prompt: "I ___ from Uzbekistan."
+    accepted: [am]
+    topic: to-be
+    explanation_uz: "I bilan am: I am from Uzbekistan."
+  - kind: choice
+    prompt: "Qiz bola haqida qaysi olmosh ishlatiladi?"
+    choices: ["she", "he", "it"]
+    answer: 0
+    topic: pronouns
+    explanation_uz: "Qiz bola — she, o'g'il bola — he, narsa — it."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: I, right: am}
+      - {left: he, right: is}
+      - {left: we, right: are}
+    topic: to-be
+    explanation_uz: "I am, he is, we are."
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: I am a student. I am from Uzbekistan."
+    prompt_en: "I am a student. I am from Uzbekistan."
+    expected: ["I am a student. I am from Uzbekistan.", "I'm a student. I'm from Uzbekistan."]
+    topics: [to-be]
+  - kind: qa
+    prompt_uz: "Savolga javob bering: Are you a student?"
+    prompt_en: "Are you a student?"
+    expected: ["Yes, I am a student.", "Yes, I am.", "Yes, I'm a student."]
+    keywords: [student]
+    topics: [to-be]
+writing:
+  - prompt_uz: "O'zingiz haqingizda 3–4 gap yozing (I am ...)."
+    prompt_en: "Write about you: I am ..."
+    min_sentences: 3
+    max_sentences: 4
+    topics: [to-be, capital-letters]

@@ -14,20 +14,40 @@ from apps.practice.tasks import evaluate_speaking_task, evaluate_writing_task
 from apps.tutor import limits
 
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
-ALLOWED_AUDIO = {"audio/webm", "audio/ogg", "audio/wav", "audio/x-wav", "audio/wave", "audio/mp4", "audio/mpeg",
-                 "audio/m4a", "audio/x-m4a", "video/webm", "application/octet-stream"}
+ALLOWED_AUDIO = {
+    "audio/webm",
+    "audio/ogg",
+    "audio/wav",
+    "audio/x-wav",
+    "audio/wave",
+    "audio/mp4",
+    "audio/mpeg",
+    "audio/m4a",
+    "audio/x-m4a",
+    "video/webm",
+    "application/octet-stream",
+}
 
 
 def _consent_error(student):
     if settings.REQUIRE_AI_CONSENT and not student.has_ai_consent():
-        return Response({"code": "consent_required",
-                         "detail": "AI ustozdan foydalanish uchun ota-onangizning roziligi kerak."}, status=403)
+        return Response(
+            {"code": "consent_required", "detail": "AI ustozdan foydalanish uchun ota-onangizning roziligi kerak."},
+            status=403,
+        )
     return None
 
 
 def _limit_response(student, kind):
-    return Response({"code": "limit_reached", "kind": kind, "detail": limit_message(student.persona, student),
-                     "limits": limits.status(student)}, status=429)
+    return Response(
+        {
+            "code": "limit_reached",
+            "kind": kind,
+            "detail": limit_message(student.persona, student),
+            "limits": limits.status(student),
+        },
+        status=429,
+    )
 
 
 @api_view(["POST"])
@@ -71,8 +91,9 @@ def speaking_submit(request, task_id):
     max_s = min(task.max_seconds, settings.MAX_RECORDING_SECONDS)
     if duration > max_s + 1:
         return Response({"detail": f"Yozuv {max_s} soniyadan oshmasligi kerak."}, status=400)
-    attempt = SpeakingAttempt.objects.create(student=student, task=task, audio=audio, duration_seconds=duration,
-                                             persona=student.persona)
+    attempt = SpeakingAttempt.objects.create(
+        student=student, task=task, audio=audio, duration_seconds=duration, persona=student.persona
+    )
     evaluate_speaking_task.delay(attempt.pk)
     attempt.refresh_from_db()
     return Response(SpeakingAttemptSerializer(attempt, context={"request": request}).data, status=202)
@@ -122,9 +143,12 @@ def writing_detail(request, pk):
 @permission_classes([IsStudent])
 def my_history(request):
     student = request.user.student
-    return Response({
-        "speaking": SpeakingAttemptSerializer(student.speaking_attempts.all()[:20], many=True,
-                                              context={"request": request}).data,
-        "writing": WritingSubmissionSerializer(student.writing_submissions.all()[:20], many=True).data,
-        "quizzes": QuizAttemptSerializer(student.quiz_attempts.all()[:20], many=True).data,
-    })
+    return Response(
+        {
+            "speaking": SpeakingAttemptSerializer(
+                student.speaking_attempts.all()[:20], many=True, context={"request": request}
+            ).data,
+            "writing": WritingSubmissionSerializer(student.writing_submissions.all()[:20], many=True).data,
+            "quizzes": QuizAttemptSerializer(student.quiz_attempts.all()[:20], many=True).data,
+        }
+    )

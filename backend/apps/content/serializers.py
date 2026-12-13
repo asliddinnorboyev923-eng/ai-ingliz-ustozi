@@ -81,8 +81,20 @@ class LessonDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Lesson
-        fields = ["slug", "title", "title_en", "video_url", "duration_seconds", "vocabulary", "topics", "segments",
-                  "quizzes", "speaking_tasks", "writing_tasks", "dialog_cards"]
+        fields = [
+            "slug",
+            "title",
+            "title_en",
+            "video_url",
+            "duration_seconds",
+            "vocabulary",
+            "topics",
+            "segments",
+            "quizzes",
+            "speaking_tasks",
+            "writing_tasks",
+            "dialog_cards",
+        ]
 
     def get_dialog_cards(self, lesson):
         return lesson.script.get("dialog_cards", [])

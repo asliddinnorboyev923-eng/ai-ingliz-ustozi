@@ -161,7 +161,8 @@ class WritingSubmission(TeacherReviewMixin):
     task = models.ForeignKey(WritingTask, null=True, blank=True, on_delete=models.SET_NULL, related_name="submissions")
     text = models.TextField()
     status = models.CharField(max_length=12, choices=AttemptStatus.choices, default=AttemptStatus.PENDING)
-    # [{"original": "is", "correction": "am", "start": 2, "end": 4, "type": "grammar", "topic": "to-be", "explanation_uz": "..."}]
+    # [{"original": "is", "correction": "am", "start": 2, "end": 4, "type": "grammar",
+    #   "topic": "to-be", "explanation_uz": "..."}]
     errors = models.JSONField(default=list, blank=True)
     scores = models.JSONField(default=dict, blank=True)
     overall = models.FloatField(null=True, blank=True)

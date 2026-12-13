@@ -1,0 +1,110 @@
+slug: a-01
+module: a-m1
+order: 1
+title: "Salomlashish"
+title_en: "Hello!"
+topics: [greetings, to-be]
+vocabulary:
+  - {en: hello, uz: salom}
+  - {en: hi, uz: salom (do'stona)}
+  - {en: goodbye, uz: xayr}
+  - {en: good morning, uz: xayrli tong}
+  - {en: name, uz: ism}
+  - {en: nice to meet you, uz: tanishganimdan xursandman}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Salom! Bugun inglizcha salomlashishni va o'zimizni tanishtirishni o'rganamiz."
+    text_en: "Hello! Today we learn to say hello."
+  - kind: board
+    duration: 30
+    title: "Hello! Hi!"
+    text_uz: "Inglizlar uchrashganda Hello yoki Hi deydi. Hi — do'stlar orasida. Ertalab Good morning deymiz."
+    text_en: "Hello! Hi! Good morning!"
+    lines: ["Hello!", "Hi!", "Good morning!"]
+    topics: [greetings]
+  - kind: board
+    duration: 35
+    title: "My name is ..."
+    text_uz: "Ismingizni aytish uchun My name is ... yoki I am ... deymiz. I am qisqasi — I'm."
+    text_en: "My name is Ali. I am Ali. I'm Ali."
+    lines: ["My name is Ali.", "I am Ali.", "I'm Ali."]
+    topics: [to-be]
+  - kind: example
+    duration: 30
+    title: "Dialog"
+    text_uz: "Endi kichik dialogni ko'ramiz. Ikki o'quvchi tanishmoqda."
+    text_en: "Hello! I'm Ali. — Hi, Ali! I'm Laylo. Nice to meet you!"
+    dialog:
+      - ["Ali", "Hello! I'm Ali."]
+      - ["Laylo", "Hi, Ali! I'm Laylo. Nice to meet you!"]
+      - ["Ali", "Nice to meet you too!"]
+    topics: [greetings, to-be]
+  - kind: board
+    duration: 20
+    title: "Goodbye!"
+    text_uz: "Xayrlashganda Goodbye yoki Bye deymiz."
+    text_en: "Goodbye! Bye! See you!"
+    lines: ["Goodbye!", "Bye!", "See you!"]
+    topics: [greetings]
+  - kind: outro
+    duration: 10
+    text_uz: "Barakalla! Endi mashq qilamiz: mini test, gapirish va yozish."
+    text_en: "Well done! Let's practise."
+dialog_cards:
+  - {a: "Hello! I'm Ali.", b: "Hi, Ali! I'm Laylo."}
+  - {a: "Good morning!", b: "Good morning! How are you?"}
+  - {a: "Nice to meet you!", b: "Nice to meet you too!"}
+quiz:
+  - kind: choice
+    prompt: "Ertalab qanday salomlashamiz?"
+    choices: ["Good morning!", "Goodbye!", "Good night!"]
+    answer: 0
+    topic: greetings
+    explanation_uz: "Ertalab — Good morning. Goodbye — xayr, Good night — xayrli tun."
+  - kind: fill
+    prompt: "I ___ Laylo."
+    prompt_uz: "Bo'sh joyga to'g'ri so'zni yozing."
+    accepted: [am]
+    topic: to-be
+    explanation_uz: "I bilan doim am: I am Laylo."
+  - kind: choice
+    prompt: "My ___ is Ali."
+    choices: ["name", "names", "nice"]
+    answer: 0
+    topic: to-be
+    explanation_uz: "My name is ... — mening ismim ..."
+  - kind: match
+    prompt: "So'zlarni tarjimasi bilan moslang."
+    pairs:
+      - {left: hello, right: salom}
+      - {left: goodbye, right: xayr}
+      - {left: name, right: ism}
+    topic: greetings
+    explanation_uz: "hello — salom, goodbye — xayr, name — ism."
+  - kind: choice
+    prompt: "\"Nice to meet you!\" ga qanday javob beramiz?"
+    choices: ["Nice to meet you too!", "Goodbye, Ali!", "I'm fine."]
+    answer: 0
+    topic: greetings
+    explanation_uz: "Javobda too (ham) qo'shamiz: Nice to meet you too!"
+speaking:
+  - kind: repeat
+    prompt_uz: "Takrorlang: Hello! Nice to meet you!"
+    prompt_en: "Hello! Nice to meet you!"
+    expected: ["Hello! Nice to meet you!"]
+    topics: [greetings]
+  - kind: qa
+    prompt_uz: "Savolga javob bering: Good morning! How are you?"
+    prompt_en: "Good morning! How are you?"
+    expected: ["Good morning! I am fine, thank you.", "Good morning! I'm fine, thank you.", "I am fine, thank you.",
+               "I'm fine, thank you."]
+    keywords: [morning, fine, thank]
+    topics: [greetings, to-be]
+writing:
+  - prompt_uz: "O'zingizni tanishtiring: salomlashing va ismingizni yozing (2–3 gap)."
+    prompt_en: "Say hello and write your name."
+    min_sentences: 2
+    max_sentences: 3
+    topics: [greetings, to-be]

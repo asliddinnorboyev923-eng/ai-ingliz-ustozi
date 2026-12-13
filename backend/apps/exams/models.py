@@ -49,7 +49,9 @@ class MockSection(models.Model):
     time_limit_minutes = models.PositiveIntegerField(default=30)
     passage = models.TextField(blank=True, help_text="Reading matni")
     audio_url = models.URLField(blank=True, help_text="Listening audio")
-    quiz = models.ForeignKey(Quiz, null=True, blank=True, on_delete=models.SET_NULL, help_text="Listening/Reading savollari")
+    quiz = models.ForeignKey(
+        Quiz, null=True, blank=True, on_delete=models.SET_NULL, help_text="Listening/Reading savollari"
+    )
     prompts = models.JSONField(default=list, blank=True, help_text="Writing/Speaking topshiriqlari")
     rubric = models.ForeignKey(Rubric, null=True, blank=True, on_delete=models.SET_NULL)
 

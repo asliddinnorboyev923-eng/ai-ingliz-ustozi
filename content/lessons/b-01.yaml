@@ -1,0 +1,92 @@
+# NAMUNA: B guruh (7–9-sinf). To'liq kurs 30 dars, bu bitta namunaviy dars.
+slug: b-01
+module: b-m1
+order: 1
+title: "O'tgan dam olish kunlari"
+title_en: "Last weekend"
+topics: [past-simple, linking-words]
+vocabulary:
+  - {en: yesterday, uz: kecha}
+  - {en: last weekend, uz: o'tgan dam olish kunlari}
+  - {en: visited, uz: tashrif buyurdi}
+  - {en: went, uz: bordi}
+  - {en: then, uz: keyin}
+scenes:
+  - kind: intro
+    duration: 8
+    heygen: true
+    text_uz: "Bugun o'tgan voqealarni hikoya qilishni o'rganamiz."
+    text_en: "What did you do last weekend?"
+  - kind: board
+    duration: 40
+    title: "Regular verbs: -ed"
+    text_uz: "To'g'ri fe'llarga -ed qo'shiladi: play — played, visit — visited, watch — watched."
+    text_en: "I played football. We visited my grandmother."
+    lines: ["play → played", "visit → visited", "watch → watched"]
+    topics: [past-simple]
+  - kind: board
+    duration: 40
+    title: "Irregular verbs"
+    text_uz: "Noto'g'ri fe'llarni yodlaymiz: go — went, have — had, see — saw, eat — ate."
+    text_en: "I went to the park. I saw my friends. We ate ice cream."
+    lines: ["go → went", "have → had", "see → saw", "eat → ate"]
+    topics: [past-simple]
+  - kind: board
+    duration: 30
+    title: "First, then, after that"
+    text_uz: "Hikoyani tartib bilan aytamiz: first — avval, then — keyin, after that — undan so'ng, finally — oxirida."
+    text_en: "First, I got up. Then, I had breakfast. After that, I went to the park."
+    lines: ["First, ...", "Then, ...", "After that, ...", "Finally, ..."]
+    topics: [linking-words]
+  - kind: outro
+    duration: 10
+    text_uz: "Endi o'z dam olish kuningizni hikoya qiling."
+    text_en: "Tell me about your weekend."
+dialog_cards:
+  - {a: "What did you do last weekend?", b: "I visited my grandparents."}
+  - {a: "Did you watch the match?", b: "Yes, I did. It was great!"}
+quiz:
+  - kind: choice
+    prompt: "Yesterday I ___ to the cinema."
+    choices: ["went", "go", "goed"]
+    answer: 0
+    topic: past-simple
+    explanation_uz: "go — noto'g'ri fe'l: went."
+  - kind: fill
+    prompt: "We ___ (watch) a film last night."
+    accepted: [watched]
+    topic: past-simple
+    explanation_uz: "watch + ed = watched."
+  - kind: choice
+    prompt: "___ you see the match?"
+    choices: ["Did", "Do", "Was"]
+    answer: 0
+    topic: past-simple
+    explanation_uz: "O'tgan zamon savoli: Did you ...?"
+  - kind: choice
+    prompt: "First, I got up. ___, I had breakfast."
+    choices: ["Then", "Because", "But"]
+    answer: 0
+    topic: linking-words
+    explanation_uz: "Ketma-ketlik: then — keyin."
+  - kind: match
+    prompt: "Moslang."
+    pairs:
+      - {left: see, right: saw}
+      - {left: eat, right: ate}
+      - {left: have, right: had}
+    topic: past-simple
+    explanation_uz: "see saw, eat ate, have had."
+speaking:
+  - kind: open
+    prompt_uz: "O'tgan dam olish kunlaringiz haqida 30 soniya gapiring."
+    prompt_en: "What did you do last weekend?"
+    expected: []
+    keywords: [weekend, went, played, visited]
+    topics: [past-simple, linking-words]
+writing:
+  - prompt_uz: "O'tgan dam olish kuningiz haqida 5–7 gap yozing (first, then, after that)."
+    prompt_en: "Write about your last weekend."
+    min_sentences: 5
+    max_sentences: 7
+    topics: [past-simple, linking-words]

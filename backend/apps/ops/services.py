@@ -29,14 +29,24 @@ def _price_llm(input_tokens: int, output_tokens: int, strong: bool) -> Decimal:
     return Decimal(str(round(cost / 1_000_000, 6)))
 
 
-def llm_json(*, task: str, system: str, user: str, schema: dict, student=None, ref: str = "", strong: bool = False,
-             max_tokens: int = 2048) -> LLMResult:
+def llm_json(
+    *,
+    task: str,
+    system: str,
+    user: str,
+    schema: dict,
+    student=None,
+    ref: str = "",
+    strong: bool = False,
+    max_tokens: int = 2048,
+) -> LLMResult:
     provider = get_llm()
     started = time.monotonic()
     call = AICall(kind=AICall.Kind.LLM, provider=provider.name, purpose=task, student=student, attempt_ref=ref)
     try:
-        result = provider.complete_json(task=task, system=system, user=user, schema=schema, strong=strong,
-                                        max_tokens=max_tokens)
+        result = provider.complete_json(
+            task=task, system=system, user=user, schema=schema, strong=strong, max_tokens=max_tokens
+        )
     except Exception as exc:
         call.success = False
         call.error = str(exc)[:2000]
@@ -46,7 +56,9 @@ def llm_json(*, task: str, system: str, user: str, schema: dict, student=None, r
     call.model = result.model
     call.input_tokens = result.input_tokens
     call.output_tokens = result.output_tokens
-    call.cost_usd = Decimal(0) if provider.name == "fake" else _price_llm(result.input_tokens, result.output_tokens, strong)
+    call.cost_usd = (
+        Decimal(0) if provider.name == "fake" else _price_llm(result.input_tokens, result.output_tokens, strong)
+    )
     call.latency_ms = int((time.monotonic() - started) * 1000)
     call.save()
     return result
@@ -55,7 +67,9 @@ def llm_json(*, task: str, system: str, user: str, schema: dict, student=None, r
 def transcribe(*, audio: bytes, filename: str, hint_words=None, student=None, ref: str = "") -> STTResult:
     provider = get_stt()
     started = time.monotonic()
-    call = AICall(kind=AICall.Kind.STT, provider=provider.name, purpose="speaking_stt", student=student, attempt_ref=ref)
+    call = AICall(
+        kind=AICall.Kind.STT, provider=provider.name, purpose="speaking_stt", student=student, attempt_ref=ref
+    )
     try:
         result = provider.transcribe(audio=audio, filename=filename, language="en", hint_words=hint_words)
     except Exception as exc:
@@ -84,12 +98,26 @@ def synthesize(*, text: str, voice: str, student=None, ref: str = "", prerecorde
     cached = TTSCache.objects.filter(key=key).first()
     if cached:
         TTSCache.objects.filter(pk=cached.pk).update(hits=cached.hits + 1)
-        AICall.objects.create(kind=AICall.Kind.TTS, provider=provider.name, model=settings.TTS_MODEL, purpose="tts",
-                              student=student, attempt_ref=ref, characters=len(text), cached=True)
+        AICall.objects.create(
+            kind=AICall.Kind.TTS,
+            provider=provider.name,
+            model=settings.TTS_MODEL,
+            purpose="tts",
+            student=student,
+            attempt_ref=ref,
+            characters=len(text),
+            cached=True,
+        )
         return cached
     started = time.monotonic()
-    call = AICall(kind=AICall.Kind.TTS, provider=provider.name, purpose="tts", student=student, attempt_ref=ref,
-                  characters=len(text))
+    call = AICall(
+        kind=AICall.Kind.TTS,
+        provider=provider.name,
+        purpose="tts",
+        student=student,
+        attempt_ref=ref,
+        characters=len(text),
+    )
     try:
         result = provider.synthesize(text=text, voice=voice)
     except Exception as exc:
@@ -110,4 +138,4 @@ def synthesize(*, text: str, voice: str, student=None, ref: str = "", prerecorde
     return entry
 
 
-__all__ = ["llm_json", "transcribe", "synthesize", "ProviderError"]
+__all__ = ["ProviderError", "llm_json", "synthesize", "transcribe"]

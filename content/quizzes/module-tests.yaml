@@ -1,0 +1,49 @@
+# Modul nazorat ishlari va sinov (pilot) uchun boshlang'ich/yakuniy testlar.
+- slug: a-m1-test
+  kind: module
+  module: a-m1
+  title: "1-modul nazorat ishi: Men va oilam"
+  questions:
+    - {kind: choice, prompt: "I ___ twelve years old.", choices: [am, is, are], answer: 0, topic: to-be}
+    - {kind: choice, prompt: "This is my sister. ___ name is Malika.", choices: [Her, His, My], answer: 0, topic: possessives}
+    - {kind: choice, prompt: "\"Bobo\" inglizchasi?", choices: [grandfather, grandmother, brother], answer: 0, topic: family}
+    - {kind: fill, prompt: "How ___ are you?", accepted: [old], topic: numbers-age}
+    - {kind: choice, prompt: "They ___ my friends.", choices: [are, is, am], answer: 0, topic: to-be}
+    - {kind: choice, prompt: "15 inglizcha?", choices: [fifteen, fifty, five], answer: 0, topic: numbers-age}
+    - {kind: fill, prompt: "Good ___! (ertalab)", accepted: [morning], topic: greetings}
+    - {kind: choice, prompt: "He ___ my brother.", choices: [is, are, am], answer: 0, topic: to-be}
+    - {kind: match, prompt: "Moslang.", pairs: [{left: mother, right: ona}, {left: brother, right: aka / uka}, {left: ten, right: o'n}], topic: family}
+    - {kind: choice, prompt: "To'g'ri gap:", choices: ["I am eleven years old.", "I am eleven years.", "I have eleven years."], answer: 0, topic: numbers-age}
+- slug: a-m2-test
+  kind: module
+  module: a-m2
+  title: "2-modul nazorat ishi: Atrofimdagi dunyo"
+  questions:
+    - {kind: choice, prompt: "___ umbrella", choices: [an, a, "-"], answer: 0, topic: articles}
+    - {kind: choice, prompt: "She ___ got a cat.", choices: [has, have, is], answer: 0, topic: have-got}
+    - {kind: choice, prompt: "He ___ to school every day.", choices: [goes, go, going], answer: 0, topic: present-simple}
+    - {kind: fill, prompt: "one dog — two ___", accepted: [dogs], topic: plurals}
+    - {kind: choice, prompt: "I ___ like fish.", choices: ["don't", "doesn't", "isn't"], answer: 0, topic: present-simple}
+    - {kind: choice, prompt: "\"Sariq\" inglizchasi?", choices: [yellow, green, red], answer: 0, topic: colors-objects}
+    - {kind: fill, prompt: "My sister ___ (play) tennis.", accepted: [plays], topic: present-simple}
+    - {kind: choice, prompt: "___ is a pen. (yaqinda)", choices: [This, That, These], answer: 0, topic: this-that}
+    - {kind: choice, prompt: "We ___ got a big house.", choices: [have, has, are], answer: 0, topic: have-got}
+    - {kind: choice, prompt: "___ egg", choices: [an, a, "-"], answer: 0, topic: articles}
+- slug: a-pretest
+  kind: pretest
+  title: "Boshlang'ich test (sinov, A guruh)"
+  questions: &a_pilot
+    - {kind: choice, prompt: "I ___ a student.", choices: [am, is, are], answer: 0, topic: to-be}
+    - {kind: choice, prompt: "She ___ two brothers.", choices: [has got, have got, is], answer: 0, topic: have-got}
+    - {kind: choice, prompt: "He ___ football every day.", choices: [plays, play, playing], answer: 0, topic: present-simple}
+    - {kind: choice, prompt: "___ apple", choices: [an, a, "-"], answer: 0, topic: articles}
+    - {kind: choice, prompt: "This is Ali. ___ bag is blue.", choices: [His, Her, Its], answer: 0, topic: possessives}
+    - {kind: fill, prompt: "How old ___ you?", accepted: [are], topic: to-be}
+    - {kind: choice, prompt: "\"Ona\" inglizchasi?", choices: [mother, father, sister], answer: 0, topic: family}
+    - {kind: choice, prompt: "They ___ from Tashkent.", choices: [are, is, am], answer: 0, topic: to-be}
+    - {kind: fill, prompt: "one book — five ___", accepted: [books], topic: plurals}
+    - {kind: choice, prompt: "I ___ up at seven.", choices: [get, gets, getting], answer: 0, topic: present-simple}
+- slug: a-posttest
+  kind: posttest
+  title: "Yakuniy test (sinov, A guruh)"
+  questions: *a_pilot
