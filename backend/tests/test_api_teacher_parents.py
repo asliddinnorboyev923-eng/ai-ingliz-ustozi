@@ -87,6 +87,7 @@ def test_add_student_and_cards(teacher_client, classroom):
 def test_class_mode_and_qr(teacher_client, classroom):
     r = teacher_client.get(f"/api/teacher/classes/{classroom.pk}/class-mode?lesson=a-01").json()
     assert classroom.join_code in r["join_url"] and r["lesson"]["dialog_cards"]
+    assert any(item["slug"] == "a-01" for item in r["lessons"])
     qr = teacher_client.get(f"/api/teacher/classes/{classroom.pk}/qr.svg")
     assert qr.status_code == 200 and b"<svg" in qr.content
 

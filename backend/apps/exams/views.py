@@ -69,8 +69,11 @@ def section_submit(request, attempt_id, section_id):
     student = request.user.student
     attempt = get_object_or_404(MockAttempt, pk=attempt_id, student=student)
     section = get_object_or_404(attempt.exam.sections, pk=section_id)
-    result, _ = MockSectionResult.objects.get_or_create(attempt=attempt, section=section)
-    if result.status in ("processing", "done"):
+    # Natija qatori faqat haqiqiy topshirishda saqlanadi (xato so'rov "topshirilgan" bo'lib qolmasin)
+    result = MockSectionResult.objects.filter(attempt=attempt, section=section).first() or MockSectionResult(
+        attempt=attempt, section=section
+    )
+    if result.pk and result.status in ("pending", "processing", "done"):
         return Response({"detail": "Bu bo'lim allaqachon topshirilgan."}, status=409)
     if section.skill in (Skill.LISTENING, Skill.READING):
         answers = request.data.get("answers") or {}

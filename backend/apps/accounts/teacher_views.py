@@ -132,6 +132,9 @@ def class_mode(request, pk):
             }
             if lesson
             else None,
+            "lessons": list(
+                Lesson.objects.filter(module__course__group=c.group, is_published=True).values("slug", "title", "order")
+            ),
             "tablets_hint": "6 ta planshet: o'quvchilar navbat bilan ismini tanlab, PIN kiritadi.",
         }
     )

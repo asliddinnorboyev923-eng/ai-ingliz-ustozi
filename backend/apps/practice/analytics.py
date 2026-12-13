@@ -105,6 +105,7 @@ def student_detail(student: StudentProfile) -> dict:
 
     return {
         **student_row(student),
+        "classroom_id": student.classroom_id,
         "weak_topics": weak_topics([student]),
         "limits": limits.status(student),
         "limit_overrides": {
