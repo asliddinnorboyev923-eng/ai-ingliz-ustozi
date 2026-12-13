@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 import { Alert, Loading } from "@/components/ui";
 import { useApi, useMe } from "@/lib/hooks";
 import { fetchQrObjectUrl } from "@/lib/qr";
+import type { DialogCard } from "@/lib/types";
 
 interface ClassMode {
   join_url: string;
   join_code: string;
   students: { id: number; display_name: string }[];
-  lesson: { slug: string; title: string; video_url: string; dialog_cards: { en: string; uz?: string }[] } | null;
+  lesson: { slug: string; title: string; video_url: string; dialog_cards: DialogCard[] } | null;
   lessons: { slug: string; title: string; order: number }[];
   tablets_hint: string;
 }
@@ -75,8 +76,10 @@ export default function ProjectorMode() {
             )}
             {cards.length > 0 ? (
               <div className="card">
-                <div className="dialog-card">{cards[card]?.en}</div>
-                {cards[card]?.uz && <p className="muted">{cards[card].uz}</p>}
+                <div className="dialog-card">
+                  <div>A: {cards[card]?.a}</div>
+                  <div style={{ color: "var(--primary)" }}>B: {cards[card]?.b}</div>
+                </div>
                 <div className="row">
                   <button className="secondary" disabled={card === 0} onClick={() => setCard((c) => c - 1)}>
                     ← Oldingi

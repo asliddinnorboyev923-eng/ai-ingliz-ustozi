@@ -82,6 +82,12 @@ export interface WritingTask {
   max_sentences: number;
 }
 
+/** Dialog kartochkasi: A savol beradi, B javob qaytaradi (juftlikda mashq). */
+export interface DialogCard {
+  a: string;
+  b: string;
+}
+
 export interface LessonDetail {
   slug: string;
   title: string;
@@ -94,7 +100,7 @@ export interface LessonDetail {
   quizzes: Quiz[];
   speaking_tasks: SpeakingTask[];
   writing_tasks: WritingTask[];
-  dialog_cards: { en: string; uz?: string }[];
+  dialog_cards: DialogCard[];
 }
 
 export interface QuizResult {

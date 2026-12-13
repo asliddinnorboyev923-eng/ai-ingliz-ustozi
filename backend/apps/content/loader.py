@@ -90,18 +90,19 @@ def load_lesson(path: Path) -> Lesson:
     module = Module.objects.get(slug=d["module"])
     script = {k: d.get(k) for k in ("scenes", "dialog_cards") if d.get(k) is not None}
     segments = build_segments(d.get("scenes", []))
-    lesson, _ = Lesson.objects.update_or_create(
-        slug=d["slug"],
-        defaults={
-            "module": module,
-            "title": d["title"],
-            "title_en": d.get("title_en", ""),
-            "order": d.get("order", 0),
-            "vocabulary": d.get("vocabulary", []),
-            "script": script,
-            "duration_seconds": int(segments[-1]["end_seconds"]) if segments else 0,
-        },
-    )
+    defaults = {
+        "module": module,
+        "title": d["title"],
+        "title_en": d.get("title_en", ""),
+        "order": d.get("order", 0),
+        "vocabulary": d.get("vocabulary", []),
+        "script": script,
+        "duration_seconds": int(segments[-1]["end_seconds"]) if segments else 0,
+    }
+    # Render qilingan video havolasi YAML'da bo'lsa yoziladi; bo'lmasa admin'da qo'yilgani saqlanadi
+    if d.get("video_url"):
+        defaults["video_url"] = d["video_url"]
+    lesson, _ = Lesson.objects.update_or_create(slug=d["slug"], defaults=defaults)
     lesson.topics.set(Topic.objects.filter(slug__in=d.get("topics", [])))
     lesson.segments.all().delete()
     LessonSegment.objects.bulk_create([LessonSegment(lesson=lesson, **s) for s in segments])
